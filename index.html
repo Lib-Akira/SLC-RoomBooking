@@ -111,7 +111,7 @@
             font-weight: 700;
             color: #01224D;
             margin: 0 0 8px;
-            text-align: left;
+            text-align: center;
         }
         .closure-section-title.scoped {
             margin-top: 12px;
@@ -120,10 +120,10 @@
             font-size: 13px;
             color: #64748b;
             margin: 0 0 8px;
-            text-align: left;
+            text-align: center;
         }
         .closure-card {
-            text-align: left;
+            text-align: center;
             background: #eef4fc;
             border: 1px solid #cfe0f5;
             border-radius: 12px;
@@ -3167,12 +3167,13 @@
             }).join('');
             const libraryClosures = uniqueClosures.filter(c => maintenanceAppliesToRoom(c, "ALL", "ALL"));
             const scopedMaintenance = uniqueClosures.filter(c => !maintenanceAppliesToRoom(c, "ALL", "ALL"));
+            const hasBothClosureTypes = libraryClosures.length > 0 && scopedMaintenance.length > 0;
             const sectionsHtml = [
                 libraryClosures.length > 0
-                    ? `<h3 class="closure-section-title">วันหยุด / ปิดบริการห้องสมุด</h3>${renderClosureCards(libraryClosures)}`
+                    ? `${hasBothClosureTypes ? '<h3 class="closure-section-title">วันหยุด / ปิดบริการห้องสมุด</h3>' : ''}${renderClosureCards(libraryClosures)}`
                     : '',
                 scopedMaintenance.length > 0
-                    ? `<h3 class="closure-section-title scoped">ปิดปรับปรุงเฉพาะห้อง / พื้นที่</h3><p class="closure-section-note">ห้องสมุดยังเปิดให้บริการตามปกติในพื้นที่อื่น โดยห้องหรือพื้นที่ที่ระบุจะไม่สามารถจองได้</p>${renderClosureCards(scopedMaintenance)}`
+                    ? `${hasBothClosureTypes ? '<h3 class="closure-section-title scoped">ปิดปรับปรุงเฉพาะห้อง / พื้นที่</h3>' : ''}<p class="closure-section-note">ห้องสมุดยังเปิดให้บริการตามปกติในพื้นที่อื่น โดยห้องหรือพื้นที่ที่ระบุจะไม่สามารถจองได้</p>${renderClosureCards(scopedMaintenance)}`
                     : ''
             ].join('');
 
