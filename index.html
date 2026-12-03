@@ -107,6 +107,52 @@
         .brand-swal-html {
             color: #475569 !important;
         }
+        .closure-section-title {
+            font-weight: 700;
+            color: #01224D;
+            margin: 0 0 8px;
+            text-align: left;
+        }
+        .closure-section-title.scoped {
+            margin-top: 12px;
+        }
+        .closure-section-note {
+            font-size: 13px;
+            color: #64748b;
+            margin: 0 0 8px;
+            text-align: left;
+        }
+        .closure-card {
+            text-align: left;
+            background: #eef4fc;
+            border: 1px solid #cfe0f5;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 8px;
+        }
+        .closure-card:last-child {
+            margin-bottom: 0;
+        }
+        .closure-card-date {
+            font-weight: 700;
+            color: #01224D;
+            font-size: 14.5px;
+            line-height: 1.35;
+            margin-bottom: 3px;
+        }
+        .closure-card-scope {
+            font-weight: 500;
+            color: #3568a8;
+            font-size: 12.5px;
+            line-height: 1.35;
+            margin-bottom: 6px;
+        }
+        .closure-card-reason {
+            color: #57534e;
+            font-size: 13.5px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
         .lumi-swal-image {
             border-radius: 50%;
             object-fit: contain;
@@ -3073,6 +3119,29 @@
                 return dt.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' });
             };
 
+            const uniqueClosures = [];
+            const seenClosures = new Set();
+            [...closures].sort((a, b) => {
+                const aDate = a.startDate || a.date || "";
+                const bDate = b.startDate || b.date || "";
+                const dateDiff = aDate.localeCompare(bDate);
+                if (dateDiff !== 0) return dateDiff;
+                return (a.start || a.startTime || "00:00").localeCompare(b.start || b.startTime || "00:00");
+            }).forEach(c => {
+                const startDate = c.startDate || c.date || "";
+                const endDate = c.endDate || c.date || startDate;
+                const startTime = c.start || c.startTime || "00:00";
+                const endTime = c.end || c.endTime || "23:59";
+                const building = c.building || "ทุกอาคาร";
+                const room = c.room || "ทุกห้อง";
+                const reason = (c.reason || "ปิดใช้งานชั่วคราว").trim();
+                const key = [startDate, endDate, startTime, endTime, building, room, reason].join('|');
+                if (!seenClosures.has(key)) {
+                    seenClosures.add(key);
+                    uniqueClosures.push(c);
+                }
+            });
+
             const renderClosureCards = (items) => items.map(c => {
                 const appliesToAllBuildings = !c.building || c.building === "ทุกอาคาร" || c.building === "ALL";
                 const appliesToAllRooms = !c.room || c.room === "ทุกห้อง" || c.room === "ALL";
@@ -3090,26 +3159,20 @@
                 const dateLabel = startDate === endDate
                     ? formatDateLabel(startDate)
                     : `${formatDateLabel(startDate)} - ${formatDateLabel(endDate)}`;
-                return `<div style="text-align:center;background:#eef4fc;border:1px solid #cfe0f5;border-radius:12px;padding:14px 16px;margin-bottom:8px;">
-                            <div style="font-weight:700;color:#01224D;font-size:14.5px;margin-bottom:2px;">
-                                ${dateLabel} · ${timeLabel}
-                            </div>
-                            <div style="font-weight:500;color:#3568a8;font-size:12.5px;margin-bottom:6px;">
-                                (${scopeLabel})
-                            </div>
-                            <div style="color:#57534e;font-size:13.5px;line-height:1.5;">
-                                ${escapeHtml(c.reason || 'ปิดใช้งานชั่วคราว')}
-                            </div>
+                return `<div class="closure-card">
+                            <div class="closure-card-date">${dateLabel} · ${timeLabel}</div>
+                            <div class="closure-card-scope">(${scopeLabel})</div>
+                            <div class="closure-card-reason">${escapeHtml(c.reason || 'ปิดใช้งานชั่วคราว')}</div>
                         </div>`;
             }).join('');
-            const libraryClosures = closures.filter(c => maintenanceAppliesToRoom(c, "ALL", "ALL"));
-            const scopedMaintenance = closures.filter(c => !maintenanceAppliesToRoom(c, "ALL", "ALL"));
+            const libraryClosures = uniqueClosures.filter(c => maintenanceAppliesToRoom(c, "ALL", "ALL"));
+            const scopedMaintenance = uniqueClosures.filter(c => !maintenanceAppliesToRoom(c, "ALL", "ALL"));
             const sectionsHtml = [
                 libraryClosures.length > 0
-                    ? `<h3 style="font-weight:700;color:#01224D;margin:0 0 8px;text-align:left;">วันหยุด / ปิดบริการห้องสมุด</h3>${renderClosureCards(libraryClosures)}`
+                    ? `<h3 class="closure-section-title">วันหยุด / ปิดบริการห้องสมุด</h3>${renderClosureCards(libraryClosures)}`
                     : '',
                 scopedMaintenance.length > 0
-                    ? `<h3 style="font-weight:700;color:#01224D;margin:12px 0 4px;text-align:left;">ปิดปรับปรุงเฉพาะห้อง / พื้นที่</h3><p style="font-size:13px;color:#64748b;margin:0 0 8px;text-align:left;">ห้องสมุดยังเปิดให้บริการตามปกติในพื้นที่อื่น โดยห้องหรือพื้นที่ที่ระบุจะไม่สามารถจองได้</p>${renderClosureCards(scopedMaintenance)}`
+                    ? `<h3 class="closure-section-title scoped">ปิดปรับปรุงเฉพาะห้อง / พื้นที่</h3><p class="closure-section-note">ห้องสมุดยังเปิดให้บริการตามปกติในพื้นที่อื่น โดยห้องหรือพื้นที่ที่ระบุจะไม่สามารถจองได้</p>${renderClosureCards(scopedMaintenance)}`
                     : ''
             ].join('');
 
