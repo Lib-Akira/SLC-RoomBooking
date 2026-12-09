@@ -79,14 +79,18 @@ test('duration answers preserve the two-hour-per-booking policy', () => {
   assert.match(english, /another group member/);
 });
 
-test('attendee answers preserve room-specific capacity limits', () => {
+test('attendee answers describe room counts as recommendations, not booking limits', () => {
   const thai = getResponse('ห้อง Multi-Purpose จองได้กี่คน', 'th').text;
   const english = getResponse('How many people fit in the Multi-Purpose Room?', 'en').text;
   for (const text of [thai, english]) {
-    assert.match(text, /2/);
-    assert.match(text, /9/);
+    assert.match(text, /2-10/);
     assert.match(text, /3-6/);
+    assert.match(text, /2-9/);
+    assert.match(text, /not booking limits|ไม่ใช่ข้อจำกัดการจอง/i);
+    assert.match(text, /contact staff|เจ้าหน้าที่/i);
   }
+  assert.match(thai, /จำนวนผู้เข้าใช้/);
+  assert.match(english, /attendee count/i);
 });
 
 test('operating-hours answers distinguish online booking from room access', () => {
@@ -153,6 +157,8 @@ test('contact-related FAQs expose contact actions', () => {
   for (const faqId of [5, 10, 12]) {
     assert.equal(context.faqs.find((faq) => faq.id === faqId)?.action, 'contact');
   }
+  assert.match(context.faqs.find((faq) => faq.id === 1)?.aTh ?? '', /จำนวนแนะนำ/);
+  assert.match(context.faqs.find((faq) => faq.id === 9)?.aEn ?? '', /not booking limits/i);
   assert.deepEqual(
     Array.from(context.faqs.find((faq) => faq.id === 7)?.action ?? []),
     ['dashboard', 'contact']

@@ -314,8 +314,8 @@
       catEn: 'How to book',
       qTh: 'ต้องทำอย่างไรถึงจะจองห้องได้?',
       qEn: 'How do I book a room?',
-      aTh: 'ได้เลยครับ 😊 เลือกอาคาร ห้อง วันที่ และช่วงเวลาที่ยังว่าง จากนั้นกรอกชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ตามความจุของห้อง (เริ่มต้น 2 คน; Multi-Purpose Room ไม่เกิน 9 คน และ Conference Room 1 ของ Saint Benedict รองรับ 3-6 คน) แล้วกด **ส่งข้อมูลการจอง** รอข้อความแจ้งว่าบันทึกสำเร็จก่อนนะครับ',
-      aEn: 'Choose a building, room, date, and available time. Enter the requester name and ID, user status, faculty or department, and attendee count allowed for the room (minimum 2; Multi-Purpose Room up to 9, Saint Benedict Conference Room 1 allows 3-6). Then select **Submit booking** and wait for confirmation.'
+      aTh: 'ได้เลยครับ 😊 เลือกอาคาร ห้อง วันที่ และช่วงเวลาที่ยังว่าง จากนั้นกรอกชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ครับ ฝั่ง Saint Benedict แสดงจำนวนแนะนำ: Conference Room 1 แนะนำ 3-6 คน, Conference Room 2 แนะนำ 2-10 คน และ Multi-Purpose Room แนะนำ 2-9 คน ตัวเลขเหล่านี้ไม่ใช่ข้อจำกัดการจอง หากไม่แน่ใจเรื่องจำนวน ติดต่อเจ้าหน้าที่เพื่อพิจารณาความเหมาะสม ส่วน Saint Louis ไม่มีจำนวนแนะนำแสดงในรายการห้อง แล้วกด **ส่งข้อมูลการจอง** รอข้อความแจ้งว่าบันทึกสำเร็จก่อนนะครับ',
+      aEn: 'Choose a building, room, date, and available time. Enter the requester name and ID, user status, faculty or department, and attendee count. Saint Benedict shows recommended counts: 3-6 for Conference Room 1, 2-10 for Conference Room 2, and 2-9 for the Multi-Purpose Room. These are not booking limits; contact staff if you need help assessing whether a room is suitable for your group. Saint Louis room options do not display a recommended count. Then select **Submit booking** and wait for confirmation.'
     },
     {
       id: 2,
@@ -388,10 +388,10 @@
       id: 9,
       catTh: 'ข้อมูลการจอง',
       catEn: 'Booking details',
-      qTh: 'ต้องเตรียมข้อมูลอะไรบ้าง และจองได้กี่คน?',
-      qEn: 'What information do I need, and how many people can attend?',
-      aTh: 'เตรียมชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ตามความจุของห้อง โดยเริ่มต้นที่ **2 คน**; ห้อง Multi-Purpose รับได้สูงสุด **9 คน** และ Conference Room 1 ของ Saint Benedict รับได้ **3-6 คน** ครับ ระบบขอข้อมูลคณะสำหรับนักศึกษา/อาจารย์ และขอแผนกสำหรับบุคลากร ส่วนวัตถุประสงค์ระบุเพิ่มเติมได้',
-      aEn: 'Please provide the requester name and ID, user status, faculty or department, and attendee count within the room capacity (minimum **2**; Multi-Purpose Room up to **9**, Saint Benedict Conference Room 1 allows **3-6**). Students and faculty select a faculty; staff enter their department. The purpose is optional.'
+      qTh: 'ต้องเตรียมข้อมูลอะไรบ้าง และจำนวนที่แสดงในชื่อห้องหมายถึงอะไร?',
+      qEn: 'What information do I need, and what do the room attendee counts mean?',
+      aTh: 'เตรียมชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ครับ ฝั่ง Saint Benedict แสดงจำนวนแนะนำ: Conference Room 1 แนะนำ 3-6 คน, Conference Room 2 แนะนำ 2-10 คน และ Multi-Purpose Room แนะนำ 2-9 คน ตัวเลขเหล่านี้ไม่ใช่ข้อจำกัดการจอง หากไม่แน่ใจเรื่องจำนวน สามารถสอบถามเจ้าหน้าที่เพื่อพิจารณาความเหมาะสมได้ ส่วน Saint Louis ไม่มีจำนวนแนะนำแสดงในรายการห้อง นักศึกษา/อาจารย์เลือกคณะ ส่วนบุคลากรกรอกแผนกได้ วัตถุประสงค์ระบุเพิ่มเติมได้',
+      aEn: 'Please provide the requester name and ID, user status, faculty or department, and attendee count. Saint Benedict recommendations are 3-6 for Conference Room 1, 2-10 for Conference Room 2, and 2-9 for the Multi-Purpose Room. These are not booking limits; contact staff if you need help assessing whether a room is suitable for your group. Saint Louis room options do not display a recommended count. Students and faculty select a faculty; staff enter their department. The purpose is optional.'
     },
     {
       id: 10,
@@ -1518,8 +1518,8 @@
     if (/(ข้อมูลที่ต้องกรอก|ต้องเตรียม|เอกสาร|กี่คน|จำนวนคน|จำนวนผู้|ผู้เข้าใช้|ผู้เข้าร่วม|จุได้.{0,20}(?:คน|ผู้)?|ความจุ|(?:สูงสุด|ไม่เกิน|รองรับ).{0,20}(?:คน|ผู้|ราย)|attendees|attendee limit|capacity|max(?:imum)?\s*(?:\d+\s*)?(?:attendees|people|person|users)|maximum.{0,15}(attendees|people|capacity)|multi[- ]?(purpose|propose)|what information|how many people|booking details)/i.test(q)) {
       return {
         text: isTh
-          ? 'กรอกชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ตามความจุของห้อง โดยเริ่มต้นที่ **2 คน**; ห้อง Multi-Purpose รับได้สูงสุด **9 คน** และ Conference Room 1 ของ Saint Benedict รับได้ **3-6 คน** ครับ นักศึกษา/อาจารย์เลือกคณะ ส่วนบุคลากรกรอกแผนกได้ วัตถุประสงค์ระบุเพิ่มเติมได้'
-          : 'Enter the requester name and ID, user status, faculty or department, and attendee count within the room capacity (minimum **2**; Multi-Purpose Room up to **9**, Saint Benedict Conference Room 1 allows **3-6**). Students and faculty select a faculty; staff enter their department. The purpose is optional.'
+          ? 'กรอกชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ครับ ฝั่ง Saint Benedict แสดงจำนวนแนะนำ: Conference Room 1 แนะนำ 3-6 คน, Conference Room 2 แนะนำ 2-10 คน และ Multi-Purpose Room แนะนำ 2-9 คน ตัวเลขเหล่านี้ไม่ใช่ข้อจำกัดการจอง หากไม่แน่ใจเรื่องจำนวน สามารถสอบถามเจ้าหน้าที่เพื่อพิจารณาความเหมาะสมได้ ส่วน Saint Louis ไม่มีจำนวนแนะนำแสดงในรายการห้อง นักศึกษา/อาจารย์เลือกคณะ ส่วนบุคลากรกรอกแผนกได้ วัตถุประสงค์ระบุเพิ่มเติมได้'
+          : 'Enter the requester name and ID, user status, faculty or department, and attendee count. Saint Benedict recommendations are 3-6 for Conference Room 1, 2-10 for Conference Room 2, and 2-9 for the Multi-Purpose Room. These are not booking limits; contact staff if you need help assessing whether a room is suitable for your group. Saint Louis room options do not display a recommended count. Students and faculty select a faculty; staff enter their department. The purpose is optional.'
       };
     }
 
@@ -1561,8 +1561,8 @@
     if (/(จอง|วิธีจอง|ขั้นตอน|book(?:ing)?|reserve|reservation|how do i book)/i.test(q)) {
       return {
         text: isTh
-          ? 'ได้เลยครับ 😊 เลือกอาคารและห้อง → เลือกวันที่และเวลาที่ยังว่าง → กรอกชื่อ/รหัส สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ตามความจุห้อง (เริ่มต้น 2 คน; Multi-Purpose ไม่เกิน 9 คน และ Conference Room 1 ของ Saint Benedict รับ 3-6 คน) → กด **ส่งข้อมูลการจอง** แล้วรอข้อความยืนยันว่าบันทึกสำเร็จครับ'
-          : '**Booking steps:** Choose a building and room, select an available date and time, enter your name/ID and booking details, and follow the room-specific attendee limit (minimum 2; Multi-Purpose Room up to 9, Saint Benedict Conference Room 1 allows 3-6). Then select **Submit booking** and wait for confirmation.'
+          ? 'ได้เลยครับ 😊 เลือกอาคารและห้อง → เลือกวันที่และเวลาที่ยังว่าง → กรอกชื่อ/รหัส สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ครับ ฝั่ง Saint Benedict แสดงจำนวนแนะนำ: Conference Room 1 แนะนำ 3-6 คน, Conference Room 2 แนะนำ 2-10 คน และ Multi-Purpose Room แนะนำ 2-9 คน ตัวเลขเหล่านี้ไม่ใช่ข้อจำกัดการจอง หากไม่แน่ใจเรื่องจำนวน สามารถสอบถามเจ้าหน้าที่เพื่อพิจารณาความเหมาะสมได้ ส่วน Saint Louis ไม่มีจำนวนแนะนำแสดงในรายการห้อง → กด **ส่งข้อมูลการจอง** แล้วรอข้อความยืนยันว่าบันทึกสำเร็จครับ'
+          : '**Booking steps:** Choose a building and room, select an available date and time, then enter your name/ID, user status, faculty or department, and attendee count. Saint Benedict recommendations are 3-6 for Conference Room 1, 2-10 for Conference Room 2, and 2-9 for the Multi-Purpose Room. These are not booking limits; contact staff if you need help assessing whether a room is suitable for your group. Saint Louis room options do not display a recommended count. Then select **Submit booking** and wait for confirmation.'
       };
     }
 
