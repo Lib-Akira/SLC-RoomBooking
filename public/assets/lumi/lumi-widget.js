@@ -352,8 +352,9 @@
       catEn: 'Cancel a booking',
       qTh: 'ต้องการยกเลิกการจองทำอย่างไร?',
       qEn: 'How do I cancel a booking?',
-      aTh: 'หากต้องการยกเลิก กรุณาแจ้งเจ้าหน้าที่ก่อนถึงเวลาใช้งานครับ ติดต่อได้จากเมนู **ติดต่อเจ้าหน้าที่**',
-      aEn: 'Please notify staff before your booking time using the channels in the **Contact staff** tab.'
+      aTh: 'หากต้องการยกเลิก กรุณาแจ้งเจ้าหน้าที่ก่อนถึงเวลาใช้งานครับ กดปุ่มด้านล่างเพื่อเปิดแท็บติดต่อเจ้าหน้าที่ได้เลย',
+      aEn: 'Please notify staff before your booking time. Use the button below to open the Contact staff tab.',
+      action: 'contact'
     },
     {
       id: 6,
@@ -371,7 +372,8 @@
       qTh: 'ระบบแจ้งว่าช่วงเวลาถูกจองแล้วต้องทำอย่างไร?',
       qEn: 'What if the selected time was just booked?',
       aTh: 'อาจมีผู้ใช้อื่นจองช่วงเวลานั้นสำเร็จพร้อมกันครับ ลองเลือกช่วงเวลาที่ยังว่างแล้วส่งคำขออีกครั้ง หากไม่แน่ใจว่ารายการเดิมสำเร็จหรือไม่ ตรวจสอบที่ Dashboard หรือติดต่อเจ้าหน้าที่ก่อนส่งซ้ำได้ครับ',
-      aEn: 'Another user may have booked that time at the same moment. Select another available slot and submit your booking again.'
+      aEn: 'Another user may have booked that time at the same moment. Select another available slot and submit your booking again.',
+      action: ['dashboard', 'contact']
     },
     {
       id: 8,
@@ -397,8 +399,9 @@
       catEn: 'Change a booking',
       qTh: 'ถ้าต้องการแก้ไขหรือเลื่อนการจองต้องทำอย่างไร?',
       qEn: 'How can I change or reschedule a booking?',
-      aTh: 'เพื่อให้เจ้าหน้าที่ช่วยตรวจสอบรายการได้รวดเร็ว กรุณาแจ้งผ่านเมนู **ติดต่อเจ้าหน้าที่** พร้อมชื่อผู้จอง วันที่ เวลา และห้องที่จองไว้นะครับ',
-      aEn: 'Please contact staff through the **Contact staff** tab with the requester name, booking date and time, and room so they can locate and review the reservation.'
+      aTh: 'เพื่อให้เจ้าหน้าที่ช่วยตรวจสอบรายการได้รวดเร็ว กรุณาแจ้งชื่อผู้จอง วันที่ เวลา และห้องที่จองไว้ กดปุ่มด้านล่างเพื่อเปิดแท็บติดต่อเจ้าหน้าที่ได้เลยนะครับ',
+      aEn: 'Please provide the requester name, booking date and time, and room so staff can locate and review the reservation. Use the button below to open the Contact staff tab.',
+      action: 'contact'
     },
     {
       id: 11,
@@ -415,8 +418,9 @@
       catEn: 'Booking rules',
       qTh: 'ใครสามารถจองห้องประชุมได้บ้าง?',
       qEn: 'Who can book a meeting room?',
-      aTh: 'ในแบบฟอร์มมีสถานะผู้ใช้ให้เลือก ได้แก่ นักศึกษา อาจารย์ และบุคลากรครับ หากไม่แน่ใจว่าสามารถใช้สิทธิ์จองได้หรือไม่ แนะนำสอบถามเจ้าหน้าที่ผ่านเมนู **ติดต่อเจ้าหน้าที่** ก่อนนะครับ',
-      aEn: 'The form offers student, faculty, and staff user statuses. If you are unsure whether you are eligible to book, please check with staff using the **Contact staff** tab.'
+      aTh: 'ในแบบฟอร์มมีสถานะผู้ใช้ให้เลือก ได้แก่ นักศึกษา อาจารย์ และบุคลากรครับ หากไม่แน่ใจว่าสามารถใช้สิทธิ์จองได้หรือไม่ กดปุ่มด้านล่างเพื่อสอบถามเจ้าหน้าที่ก่อนนะครับ',
+      aEn: 'The form offers student, faculty, and staff user statuses. If you are unsure whether you are eligible to book, use the button below to contact staff.',
+      action: 'contact'
     }
   ];
 
@@ -1157,12 +1161,20 @@
         `).join('') + '</div>';
     }
 
-    const actionHtml = content.action === 'dashboard'
-      ? `<div class="mt-3">
-          <button type="button" onclick="window.LumiWidget.openDashboard()" class="px-3.5 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-semibold transition-colors cursor-pointer">
-            ${currentLang === 'th' ? 'ดูห้องว่างใน Dashboard' : 'View availability in Dashboard'}
-          </button>
-        </div>`
+    const actions = Array.isArray(content.action) ? content.action : [content.action];
+    const actionButtons = [];
+    if (actions.includes('dashboard')) {
+      actionButtons.push(`<button type="button" onclick="window.LumiWidget.openDashboard()" class="px-3.5 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+        ${currentLang === 'th' ? 'ดูห้องว่างใน Dashboard' : 'View availability in Dashboard'}
+      </button>`);
+    }
+    if (actions.includes('contact')) {
+      actionButtons.push(`<button type="button" onclick="window.LumiWidget.openContact()" class="px-3.5 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+        ${currentLang === 'th' ? 'ติดต่อเจ้าหน้าที่' : 'Contact staff'}
+      </button>`);
+    }
+    const actionHtml = actionButtons.length
+      ? `<div class="mt-3 flex flex-wrap gap-2">${actionButtons.join('')}</div>`
       : '';
 
     bubble.innerHTML = `
@@ -1436,33 +1448,36 @@
     if (/(ยกเลิก|cancel|cancellation)/i.test(q)) {
       return {
         text: isTh
-          ? 'หากต้องการยกเลิกการจอง แจ้งเจ้าหน้าที่ก่อนถึงเวลาใช้งานได้เลยนะครับ ติดต่อได้จากเมนู **ติดต่อเจ้าหน้าที่**'
-          : 'To cancel a booking, please notify staff before your scheduled time. Use the **Contact staff** tab for contact details.'
+          ? 'หากต้องการยกเลิกการจอง แจ้งเจ้าหน้าที่ก่อนถึงเวลาใช้งานได้เลยนะครับ กดปุ่มด้านล่างเพื่อเปิดแท็บติดต่อเจ้าหน้าที่ได้เลย'
+          : 'To cancel a booking, please notify staff before your scheduled time. Use the button below to open the Contact staff tab.',
+        action: 'contact'
       };
     }
 
     if (/(แก้ไข|เปลี่ยนห้อง|เปลี่ยนวัน|เปลี่ยนเวลา|เปลี่ยนแปลง|เลื่อน|ย้ายวัน|ย้ายเวลา|edit|modify|reschedul|change.{0,20}booking)/i.test(q)) {
       return {
         text: isTh
-          ? 'หากต้องการแก้ไขหรือเลื่อนการจอง แนะนำให้แจ้งเจ้าหน้าที่ผ่านเมนู **ติดต่อเจ้าหน้าที่** พร้อมชื่อผู้จอง วันที่ เวลา และห้องเดิม เพื่อช่วยตรวจสอบรายการได้สะดวกขึ้นนะครับ'
-          : 'To change or reschedule a booking, please contact staff through the **Contact staff** tab and provide the requester name, original date, time, and room.'
+          ? 'หากต้องการแก้ไขหรือเลื่อนการจอง แนะนำให้แจ้งเจ้าหน้าที่พร้อมชื่อผู้จอง วันที่ เวลา และห้องเดิม เพื่อช่วยตรวจสอบรายการได้สะดวกขึ้น กดปุ่มด้านล่างเพื่อเปิดแท็บติดต่อเจ้าหน้าที่ได้เลยนะครับ'
+          : 'To change or reschedule a booking, please contact staff with the requester name, original date, time, and room. Use the button below to open the Contact staff tab.',
+        action: 'contact'
       };
     }
 
     if (/(ยืนยัน|ได้รับข้อความ|จองสำเร็จ|เช็คการจอง|เช็กการจอง|ตรวจสอบการจอง|สถานะการจอง|ไม่เห็นรายการ|หาไม่เจอ|booking confirmation|booking status|confirmation|confirm|did.{0,10}book|reservation status)/i.test(q)) {
       return {
         text: isTh
-          ? 'หลังส่งแบบฟอร์ม ระบบจะแจ้งเมื่อบันทึกการจองสำเร็จครับ หากไม่แน่ใจว่ารายการถูกบันทึกหรือไม่ ลองตรวจสอบที่ Dashboard ก่อนส่งซ้ำ หรือสอบถามเจ้าหน้าที่ผ่านเมนู **ติดต่อเจ้าหน้าที่** เพื่อป้องกันการจองซ้ำ'
+          ? 'หลังส่งแบบฟอร์ม ระบบจะแจ้งเมื่อบันทึกการจองสำเร็จครับ หากไม่แน่ใจว่ารายการถูกบันทึกหรือไม่ ลองตรวจสอบที่ Dashboard ก่อนส่งซ้ำ หรือกดปุ่มติดต่อเจ้าหน้าที่ด้านล่างเพื่อป้องกันการจองซ้ำ'
           : 'The system shows a confirmation when your booking is saved. If you are unsure, check the Dashboard or contact staff before submitting again to avoid a duplicate booking.',
-        action: 'dashboard'
+        action: ['dashboard', 'contact']
       };
     }
 
     if (/(ติดต่อ|เจ้าหน้าที่|บรรณารักษ์|เบอร์|โทรศัพท์|อีเมล|ไลน์|contact|staff|phone|email|facebook)/i.test(q)) {
       return {
         text: isTh
-          ? 'ได้เลยครับ 😊 หากต้องการสอบถามหรือแจ้งปัญหาเกี่ยวกับการจอง ติดต่อเจ้าหน้าที่ได้ที่เมนู **ติดต่อเจ้าหน้าที่** ซึ่งรวบรวมช่องทางโทรศัพท์ อีเมล Facebook และ LINE ไว้ให้แล้ว'
-          : 'For booking questions or issues, use the **Contact staff** tab for phone, email, Facebook, and LINE contact options.'
+          ? 'ได้เลยครับ 😊 หากต้องการสอบถามหรือแจ้งปัญหาเกี่ยวกับการจอง กดปุ่มด้านล่างเพื่อเปิดแท็บติดต่อเจ้าหน้าที่ ซึ่งรวบรวมช่องทางโทรศัพท์ อีเมล Facebook และ LINE ไว้ให้แล้วนะครับ'
+          : 'For booking questions or issues, use the button below to open the Contact staff tab with phone, email, Facebook, and LINE contact options.',
+        action: 'contact'
       };
     }
 
@@ -1494,8 +1509,9 @@
     if (/(ใครจอง|ใครสามารถ|บุคคลภายนอก|คนนอก|สิทธิ์จอง|who can book|eligible|eligibility|outsider)/i.test(q)) {
       return {
         text: isTh
-          ? 'ในแบบฟอร์มมีสถานะผู้ใช้ให้เลือก ได้แก่ นักศึกษา อาจารย์ และบุคลากรครับ หากไม่แน่ใจว่าสามารถใช้สิทธิ์จองได้หรือไม่ แนะนำสอบถามเจ้าหน้าที่ผ่านเมนู **ติดต่อเจ้าหน้าที่** ก่อนนะครับ'
-          : 'The form offers student, faculty, and staff user statuses. If you are unsure whether you are eligible to book, please check with staff using the **Contact staff** tab.'
+          ? 'ในแบบฟอร์มมีสถานะผู้ใช้ให้เลือก ได้แก่ นักศึกษา อาจารย์ และบุคลากรครับ หากไม่แน่ใจว่าสามารถใช้สิทธิ์จองได้หรือไม่ กดปุ่มด้านล่างเพื่อสอบถามเจ้าหน้าที่ก่อนนะครับ'
+          : 'The form offers student, faculty, and staff user statuses. If you are unsure whether you are eligible to book, use the button below to contact staff.',
+        action: 'contact'
       };
     }
 
@@ -1552,8 +1568,9 @@
 
     return {
       text: isTh
-        ? 'ขอโทษด้วยนะครับ ลูมิยังไม่แน่ใจว่าคำถามนี้เกี่ยวกับส่วนไหน ลองถามเรื่องวิธีจอง ห้องและเวลาว่าง เงื่อนไขการใช้ห้อง การแก้ไขหรือยกเลิกการจองได้เลยครับ หากต้องการให้เจ้าหน้าที่ช่วยดูรายการ ใช้เมนู **ติดต่อเจ้าหน้าที่** ได้ครับ'
-        : 'Sorry, I may not have understood your question. I can help with **meeting room bookings**, including booking steps, available rooms, duration limits, availability, and cancellations. For other reservation help, please use the **Contact staff** tab.'
+        ? 'ขอโทษด้วยนะครับ ลูมิยังไม่แน่ใจว่าคำถามนี้เกี่ยวกับส่วนไหน ลองถามเรื่องวิธีจอง ห้องและเวลาว่าง เงื่อนไขการใช้ห้อง การแก้ไขหรือยกเลิกการจองได้เลยครับ หากต้องการให้เจ้าหน้าที่ช่วยดูรายการ กดปุ่มด้านล่างเพื่อเปิดแท็บติดต่อเจ้าหน้าที่ได้เลย'
+        : 'Sorry, I may not have understood your question. I can help with **meeting room bookings**, including booking steps, available rooms, duration limits, availability, and cancellations. For other reservation help, use the button below to open the Contact staff tab.',
+      action: 'contact'
     };
   }
 
@@ -1609,6 +1626,10 @@
     openDashboard: () => {
       closeWidget();
       window.switchView('dashboard');
+    },
+    openContact: () => {
+      openWidget();
+      switchView('librarian');
     },
     setLanguage: setLanguage,
     switchView: switchView,
