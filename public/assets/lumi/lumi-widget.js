@@ -314,8 +314,8 @@
       catEn: 'How to book',
       qTh: 'ต้องทำอย่างไรถึงจะจองห้องได้?',
       qEn: 'How do I book a room?',
-      aTh: 'เลือกอาคาร ห้อง วันที่ และช่วงเวลาว่าง จากนั้นกรอกข้อมูลผู้จองและรายละเอียดที่จำเป็น แล้วกด **ส่งข้อมูลการจอง** ระบบจะแจ้งผลเมื่อบันทึกสำเร็จ',
-      aEn: 'Choose a building, room, date, and available time slot. Enter the required booking details, then select **Submit booking**. The system will confirm when the booking is saved.'
+      aTh: 'ได้เลยครับ 😊 เลือกอาคาร ห้อง วันที่ และช่วงเวลาที่ยังว่าง จากนั้นกรอกชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ แล้วกด **ส่งข้อมูลการจอง** รอข้อความแจ้งว่าบันทึกสำเร็จก่อนนะครับ',
+      aEn: 'Choose a building, room, date, and available time. Enter the requester name and ID, user status, faculty or department, and number of attendees, then select **Submit booking**. Please wait for the success confirmation.'
     },
     {
       id: 2,
@@ -323,7 +323,7 @@
       catEn: 'Booking rules',
       qTh: 'จองห้องได้นานสูงสุดเท่าไร?',
       qEn: 'What is the maximum booking duration?',
-      aTh: 'จองได้ไม่เกิน **2 ชั่วโมงต่อคนต่อวัน** ตามระเบียบการใช้ห้องประชุม',
+      aTh: 'ตามระเบียบ สามารถจองได้ไม่เกิน **2 ชั่วโมงต่อคนต่อวัน** ครับ',
       aEn: 'Bookings are limited to **2 hours per person per day** under the meeting room rules.'
     },
     {
@@ -332,7 +332,7 @@
       catEn: 'Availability',
       qTh: 'ตรวจสอบห้องหรือเวลาว่างได้อย่างไร?',
       qEn: 'How can I check room and time availability?',
-      aTh: 'ดูสถานะห้องและช่วงเวลาว่างแบบเรียลไทม์ได้ที่หน้า Dashboard หรือกดปุ่มด้านล่างเพื่อไปดูห้องว่าง',
+      aTh: 'ตรวจสอบสถานะห้องและช่วงเวลาว่างล่าสุดได้ที่หน้า Dashboard ครับ กดปุ่มด้านล่างเพื่อไปดูได้เลย',
       aEn: 'Check room and time availability in the live Dashboard, or use the button below to open it.',
       action: 'dashboard'
     },
@@ -342,7 +342,7 @@
       catEn: 'Troubleshooting',
       qTh: 'ถ้าวันที่เลือกปิดทำการหรือห้องไม่ว่างต้องทำอย่างไร?',
       qEn: 'What if the room is closed or unavailable?',
-      aTh: 'ตรวจสอบสถานะล่าสุดที่หน้า Dashboard แล้วเลือกห้องหรือช่วงเวลาอื่น ระบบไม่อนุญาตให้จองช่วงที่ห้องปิดทำการหรือปิดปรับปรุง',
+      aTh: 'ลองตรวจสอบสถานะล่าสุดที่หน้า Dashboard แล้วเลือกห้องหรือช่วงเวลาอื่นนะครับ ระบบจะไม่รับการจองในช่วงที่ห้องปิดทำการหรือปิดปรับปรุง',
       aEn: 'Check the latest status in the Dashboard, then choose another room or time. Rooms cannot be booked while closed or under maintenance.',
       action: 'dashboard'
     },
@@ -352,7 +352,7 @@
       catEn: 'Cancel a booking',
       qTh: 'ต้องการยกเลิกการจองทำอย่างไร?',
       qEn: 'How do I cancel a booking?',
-      aTh: 'กรุณาแจ้งเจ้าหน้าที่ล่วงหน้าก่อนถึงเวลาใช้งาน ติดต่อผ่านช่องทางในเมนู **ติดต่อเจ้าหน้าที่**',
+      aTh: 'หากต้องการยกเลิก กรุณาแจ้งเจ้าหน้าที่ก่อนถึงเวลาใช้งานครับ ติดต่อได้จากเมนู **ติดต่อเจ้าหน้าที่**',
       aEn: 'Please notify staff before your booking time using the channels in the **Contact staff** tab.'
     },
     {
@@ -360,8 +360,8 @@
       catTh: 'เลือกห้อง',
       catEn: 'Choose a room',
       qTh: 'มีห้องอะไรให้เลือกบ้าง?',
-      qEn: 'Which rooms are available?',
-      aTh: 'อาคาร Saint Louis มี Conference Room 1-3, Mini Theater Room และ Research Room ส่วนอาคาร Saint Benedict มี Conference Room 1-2 และ Multi-Purpose Room',
+      qEn: 'Which rooms can I book?',
+      aTh: 'มีห้องให้เลือกดังนี้ครับ\n• Saint Louis: Conference Room 1-3, Mini Theater Room และ Research Room\n• Saint Benedict: Conference Room 1-2 และ Multi-Purpose Room\nเลือกอาคารในแบบฟอร์มก่อน ระบบจะแสดงห้องของอาคารนั้น',
       aEn: 'Saint Louis has Conference Rooms 1-3, Mini Theater Room, and Research Room. Saint Benedict has Conference Rooms 1-2 and the Multi-Purpose Room.'
     },
     {
@@ -370,8 +370,53 @@
       catEn: 'Troubleshooting',
       qTh: 'ระบบแจ้งว่าช่วงเวลาถูกจองแล้วต้องทำอย่างไร?',
       qEn: 'What if the selected time was just booked?',
-      aTh: 'อาจมีผู้ใช้จองช่วงเวลานั้นพร้อมกัน กรุณาเลือกช่วงเวลาอื่นที่ยังว่างแล้วส่งคำขอใหม่',
+      aTh: 'อาจมีผู้ใช้อื่นจองช่วงเวลานั้นสำเร็จพร้อมกันครับ ลองเลือกช่วงเวลาที่ยังว่างแล้วส่งคำขออีกครั้ง หากไม่แน่ใจว่ารายการเดิมสำเร็จหรือไม่ ตรวจสอบที่ Dashboard หรือติดต่อเจ้าหน้าที่ก่อนส่งซ้ำได้ครับ',
       aEn: 'Another user may have booked that time at the same moment. Select another available slot and submit your booking again.'
+    },
+    {
+      id: 8,
+      catTh: 'เวลาทำการ',
+      catEn: 'Operating hours',
+      qTh: 'ห้องประชุมเปิดให้จองเวลาไหน?',
+      qEn: 'What are the room operating hours?',
+      aTh: 'เวลาปกติคือ Saint Louis **10:00-19:00 น.** และ Saint Benedict **08:00-17:00 น.** ครับ บางวันอาจมีประกาศปิดหรือปรับเวลา แนะนำตรวจสอบวันที่ต้องการที่ Dashboard ก่อนจอง',
+      aEn: 'Regular hours are **10:00-19:00** at Saint Louis and **08:00-17:00** at Saint Benedict. Hours may change for some dates, so please check the Dashboard before booking.'
+    },
+    {
+      id: 9,
+      catTh: 'ข้อมูลการจอง',
+      catEn: 'Booking details',
+      qTh: 'ต้องเตรียมข้อมูลอะไรบ้าง และจองได้กี่คน?',
+      qEn: 'What information do I need, and how many people can attend?',
+      aTh: 'เตรียมชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ **1-50 คน** ครับ ระบบจะขอข้อมูลคณะสำหรับนักศึกษา/อาจารย์ และขอแผนกสำหรับบุคลากร ส่วนวัตถุประสงค์ระบุเพิ่มเติมได้ หากต้องการทราบความจุของห้องแต่ละห้อง แนะนำสอบถามเจ้าหน้าที่นะครับ',
+      aEn: 'Please provide the requester name and ID, user status, faculty or department, and enter **1-50 attendees** in the form. Students and faculty select a faculty; staff enter their department. The purpose is optional. Please ask staff about the capacity of a specific room.'
+    },
+    {
+      id: 10,
+      catTh: 'แก้ไขการจอง',
+      catEn: 'Change a booking',
+      qTh: 'ถ้าต้องการแก้ไขหรือเลื่อนการจองต้องทำอย่างไร?',
+      qEn: 'How can I change or reschedule a booking?',
+      aTh: 'เพื่อให้เจ้าหน้าที่ช่วยตรวจสอบรายการได้รวดเร็ว กรุณาแจ้งผ่านเมนู **ติดต่อเจ้าหน้าที่** พร้อมชื่อผู้จอง วันที่ เวลา และห้องที่จองไว้นะครับ',
+      aEn: 'Please contact staff through the **Contact staff** tab with the requester name, booking date and time, and room so they can locate and review the reservation.'
+    },
+    {
+      id: 11,
+      catTh: 'เงื่อนไข',
+      catEn: 'Booking rules',
+      qTh: 'ต้องไปถึงห้องประชุมก่อนเวลาหรือไม่?',
+      qEn: 'When should I arrive for my booking?',
+      aTh: 'กรุณาแสดงตนต่อเจ้าหน้าที่ภายใน **15 นาทีแรก** ของเวลาใช้งานครับ หากเกินเวลานี้อาจถือว่าสละสิทธิ์ให้ผู้ใช้อื่น ตามระเบียบการใช้ห้องประชุม',
+      aEn: 'Please check in with staff within the first **15 minutes** of your booking. After that, the room may be released to another user under the room rules.'
+    },
+    {
+      id: 12,
+      catTh: 'เงื่อนไข',
+      catEn: 'Booking rules',
+      qTh: 'ใครสามารถจองห้องประชุมได้บ้าง?',
+      qEn: 'Who can book a meeting room?',
+      aTh: 'ในแบบฟอร์มมีสถานะผู้ใช้ให้เลือก ได้แก่ นักศึกษา อาจารย์ และบุคลากรครับ หากไม่แน่ใจว่าสามารถใช้สิทธิ์จองได้หรือไม่ แนะนำสอบถามเจ้าหน้าที่ผ่านเมนู **ติดต่อเจ้าหน้าที่** ก่อนนะครับ',
+      aEn: 'The form offers student, faculty, and staff user statuses. If you are unsure whether you are eligible to book, please check with staff using the **Contact staff** tab.'
     }
   ];
 
@@ -514,10 +559,10 @@
                   </div>
                   <div>
                     <h2 id="lumi-hero-title" class="font-prompt font-bold text-sm sm:text-base text-slate-800 leading-snug">
-                    สวัสดีครับ 😊 ลูมิช่วยตอบคำถามเกี่ยวกับการจองห้องประชุม
+                    สวัสดีครับ 😊 ลูมิพร้อมช่วยแนะนำเรื่องการจองห้องประชุมครับ
                     </h2>
                     <p id="lumi-hero-sub" class="text-xs sm:text-[13px] text-slate-600 mt-0.5 leading-relaxed">
-                      ถามวิธีจอง การเลือกห้อง เงื่อนไข และปัญหาการจองได้เลยครับ
+                      สอบถามวิธีจอง ห้องว่าง เงื่อนไข หรือแจ้งปัญหาได้เลยนะครับ
                     </p>
                   </div>
                 </div>
@@ -905,10 +950,10 @@
     document.getElementById('lumi-header-status').innerText = isTh ? 'ผู้ช่วยระบบจองห้องประชุม' : 'Meeting room booking assistant';
 
     document.getElementById('lumi-hero-title').innerText = isTh 
-      ? 'สวัสดีครับ 😊 ลูมิช่วยตอบคำถามเกี่ยวกับการจองห้องประชุม'
+      ? 'สวัสดีครับ 😊 ลูมิพร้อมช่วยแนะนำเรื่องการจองห้องประชุมครับ'
       : 'Hello! Lumi can help with meeting room bookings';
     document.getElementById('lumi-hero-sub').innerText = isTh
-      ? 'ถามวิธีจอง การเลือกห้อง เงื่อนไข และปัญหาการจองได้เลยครับ'
+      ? 'สอบถามวิธีจอง ห้องว่าง เงื่อนไข หรือแจ้งปัญหาได้เลยนะครับ'
       : 'Ask about booking steps, rooms, rules, and reservation issues.';
 
     document.getElementById('lumi-quick-label').innerText = isTh ? '⚡ ช่วยเรื่องการจอง' : '⚡ Booking help';
@@ -985,9 +1030,9 @@
 
       let matchesCat = true;
       if (selectedFaqCategory === 'booking') {
-        matchesCat = f.catTh === 'วิธีจอง' || f.catTh === 'เลือกห้อง';
+        matchesCat = ['วิธีจอง', 'เลือกห้อง', 'ข้อมูลการจอง', 'แก้ไขการจอง'].includes(f.catTh);
       } else if (selectedFaqCategory === 'rules') {
-        matchesCat = f.catTh === 'เงื่อนไข' || f.catTh === 'ยกเลิกการจอง';
+        matchesCat = ['เงื่อนไข', 'ยกเลิกการจอง', 'เวลาทำการ'].includes(f.catTh);
       } else if (selectedFaqCategory === 'availability') {
         matchesCat = f.catTh === 'ตรวจสอบเวลาว่าง' || f.catTh === 'แก้ปัญหา';
       }
@@ -1388,68 +1433,118 @@
     const q = query.toLowerCase();
     const isTh = currentLang === 'th';
 
-    if (/(ยกเลิก|ยกเลิกการจอง|cancel)/i.test(q)) {
+    if (/(ยกเลิก|cancel|cancellation)/i.test(q)) {
       return {
         text: isTh
-          ? 'หากต้องการยกเลิกการจอง กรุณาแจ้งเจ้าหน้าที่ล่วงหน้าก่อนเวลาใช้งาน สามารถติดต่อได้จากเมนู **ติดต่อเจ้าหน้าที่**'
+          ? 'หากต้องการยกเลิกการจอง แจ้งเจ้าหน้าที่ก่อนถึงเวลาใช้งานได้เลยนะครับ ติดต่อได้จากเมนู **ติดต่อเจ้าหน้าที่**'
           : 'To cancel a booking, please notify staff before your scheduled time. Use the **Contact staff** tab for contact details.'
       };
     }
 
-    if (/(ติดต่อ|เจ้าหน้าที่|บรรณารักษ์|เบอร์|อีเมล|contact|staff|phone|email)/i.test(q)) {
+    if (/(แก้ไข|เปลี่ยนห้อง|เปลี่ยนวัน|เปลี่ยนเวลา|เปลี่ยนแปลง|เลื่อน|ย้ายวัน|ย้ายเวลา|edit|modify|reschedul|change.{0,20}booking)/i.test(q)) {
       return {
         text: isTh
-          ? 'หากต้องการสอบถามหรือแจ้งปัญหาเกี่ยวกับการจอง ติดต่อเจ้าหน้าที่ได้จากเมนู **ติดต่อเจ้าหน้าที่** ซึ่งมีช่องทางโทรศัพท์ อีเมล Facebook และ LINE'
+          ? 'หากต้องการแก้ไขหรือเลื่อนการจอง แนะนำให้แจ้งเจ้าหน้าที่ผ่านเมนู **ติดต่อเจ้าหน้าที่** พร้อมชื่อผู้จอง วันที่ เวลา และห้องเดิม เพื่อช่วยตรวจสอบรายการได้สะดวกขึ้นนะครับ'
+          : 'To change or reschedule a booking, please contact staff through the **Contact staff** tab and provide the requester name, original date, time, and room.'
+      };
+    }
+
+    if (/(ยืนยัน|ได้รับข้อความ|จองสำเร็จ|เช็คการจอง|เช็กการจอง|ตรวจสอบการจอง|สถานะการจอง|ไม่เห็นรายการ|หาไม่เจอ|booking confirmation|booking status|confirmation|confirm|did.{0,10}book|reservation status)/i.test(q)) {
+      return {
+        text: isTh
+          ? 'หลังส่งแบบฟอร์ม ระบบจะแจ้งเมื่อบันทึกการจองสำเร็จครับ หากไม่แน่ใจว่ารายการถูกบันทึกหรือไม่ ลองตรวจสอบที่ Dashboard ก่อนส่งซ้ำ หรือสอบถามเจ้าหน้าที่ผ่านเมนู **ติดต่อเจ้าหน้าที่** เพื่อป้องกันการจองซ้ำ'
+          : 'The system shows a confirmation when your booking is saved. If you are unsure, check the Dashboard or contact staff before submitting again to avoid a duplicate booking.',
+        action: 'dashboard'
+      };
+    }
+
+    if (/(ติดต่อ|เจ้าหน้าที่|บรรณารักษ์|เบอร์|โทรศัพท์|อีเมล|ไลน์|contact|staff|phone|email|facebook)/i.test(q)) {
+      return {
+        text: isTh
+          ? 'ได้เลยครับ 😊 หากต้องการสอบถามหรือแจ้งปัญหาเกี่ยวกับการจอง ติดต่อเจ้าหน้าที่ได้ที่เมนู **ติดต่อเจ้าหน้าที่** ซึ่งรวบรวมช่องทางโทรศัพท์ อีเมล Facebook และ LINE ไว้ให้แล้ว'
           : 'For booking questions or issues, use the **Contact staff** tab for phone, email, Facebook, and LINE contact options.'
       };
     }
 
-    if (/(กี่ชั่วโมง|นานเท่าไร|ระยะเวลา|2 ชั่วโมง|สองชั่วโมง|duration|how long|hours)/i.test(q)) {
+    if (/(เวลาทำการ|เวลาเปิด.?ปิด|เวลาเปิด|เวลาปิด|เปิดกี่โมง|ปิดกี่โมง|เปิดถึงกี่โมง|จองได้ถึงกี่โมง|เปิดให้บริการ|เปิดให้จองเวลา|เวลาไหน.{0,12}(เปิด|จอง)|เวลาให้บริการ|เวลาที่เปิด|operating hours|opening hours|open(?:ing)? time|clos(?:e|ing) time|room hours|what time.{0,12}open|what are.{0,12}hours|what hours|how late)/i.test(q)) {
       return {
         text: isTh
-          ? 'จองได้สูงสุด **2 ชั่วโมงต่อคนต่อวัน** ตามระเบียบการใช้ห้องประชุม'
+          ? 'เวลาทำการปกติของห้องประชุมคือ Saint Louis **10:00-19:00 น.** และ Saint Benedict **08:00-17:00 น.** ครับ บางวันอาจมีประกาศปิดหรือปรับเวลา แนะนำตรวจสอบวันที่ต้องการที่ Dashboard ก่อนจอง'
+          : 'Regular room hours are **10:00-19:00** at Saint Louis and **08:00-17:00** at Saint Benedict. Hours may change on some dates, so please check the Dashboard before booking.',
+        action: 'dashboard'
+      };
+    }
+
+    if (/(กี่ชั่วโมง|นานเท่าไร|ระยะเวลา|นานแค่ไหน|จองได้นาน|ต่อคนต่อวัน|2 ชั่วโมง|สองชั่วโมง|duration|how long|maximum.{0,12}hours|hours per person)/i.test(q)) {
+      return {
+        text: isTh
+          ? 'ตามระเบียบ สามารถจองได้ไม่เกิน **2 ชั่วโมงต่อคนต่อวัน** ครับ'
           : 'Bookings are limited to **2 hours per person per day** under the meeting room rules.'
       };
     }
 
-    if (/(ปิด|ปิดปรับปรุง|ไม่ว่าง|เต็ม|ถูกจอง|จองแล้ว|unavailable|closed|maintenance|taken|already booked)/i.test(q)) {
+    if (/(15 นาที|รายงานตัว|แสดงตน|มาถึง|ไปถึง|ก่อนเวลา|เช็กอิน|15 minutes|check.?in|arrival time|when should i arrive)/i.test(q)) {
       return {
         text: isTh
-          ? 'หากห้องปิดทำการหรือปิดปรับปรุง ระบบจะไม่ให้จองช่วงเวลานั้น ตรวจสอบสถานะล่าสุดและเลือกห้องหรือเวลาอื่นได้ที่ Dashboard'
-          : 'Closed or maintenance periods cannot be booked. Check the latest status in the Dashboard and choose another room or time.',
+          ? 'กรุณาแสดงตนต่อเจ้าหน้าที่ภายใน **15 นาทีแรก** ของเวลาใช้งานครับ หากเกินเวลานี้อาจถือว่าสละสิทธิ์ให้ผู้ใช้อื่น ตามระเบียบการใช้ห้องประชุม'
+          : 'Please check in with staff within the first **15 minutes** of your booking. After that, the room may be released to another user under the room rules.'
+      };
+    }
+
+    if (/(ใครจอง|ใครสามารถ|บุคคลภายนอก|คนนอก|สิทธิ์จอง|who can book|eligible|eligibility|outsider)/i.test(q)) {
+      return {
+        text: isTh
+          ? 'ในแบบฟอร์มมีสถานะผู้ใช้ให้เลือก ได้แก่ นักศึกษา อาจารย์ และบุคลากรครับ หากไม่แน่ใจว่าสามารถใช้สิทธิ์จองได้หรือไม่ แนะนำสอบถามเจ้าหน้าที่ผ่านเมนู **ติดต่อเจ้าหน้าที่** ก่อนนะครับ'
+          : 'The form offers student, faculty, and staff user statuses. If you are unsure whether you are eligible to book, please check with staff using the **Contact staff** tab.'
+      };
+    }
+
+    if (/(ข้อมูลที่ต้องกรอก|ต้องเตรียม|เอกสาร|กี่คน|จำนวนคน|จำนวนผู้|ผู้เข้าใช้|ผู้เข้าร่วม|attendees|what information|how many people|booking details)/i.test(q)) {
+      return {
+        text: isTh
+          ? 'เตรียมชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ **1-50 คน** ครับ ระบบจะขอข้อมูลคณะสำหรับนักศึกษา/อาจารย์ และขอแผนกสำหรับบุคลากร ส่วนวัตถุประสงค์ระบุเพิ่มเติมได้ หากต้องการทราบความจุของห้องแต่ละห้อง แนะนำสอบถามเจ้าหน้าที่นะครับ'
+          : 'Please provide the requester name and ID, user status, faculty or department, and enter **1-50 attendees** in the form. Students and faculty select a faculty; staff enter their department. The purpose is optional. Please ask staff about the capacity of a specific room.'
+      };
+    }
+
+    if (/(ปิดทำการ|ปิดปรับปรุง|วันหยุด|ห้องปิด|จองไม่ได้|เต็ม|ไม่ว่าง|ถูกจอง|จองแล้ว|unavailable|closed|closure|maintenance|taken|booked|not available)/i.test(q)) {
+      return {
+        text: isTh
+          ? 'หากห้องปิดทำการ ปิดปรับปรุง หรือมีผู้จองช่วงเวลานั้นแล้ว ระบบจะไม่รับการจองช่วงดังกล่าวครับ ลองตรวจสอบ Dashboard แล้วเลือกห้องหรือเวลาอื่นได้เลย'
+          : 'A room may be unavailable because it is closed, under maintenance, or already booked. Check the latest status in the Dashboard and choose another room or time.',
         action: 'dashboard'
       };
     }
 
-    if (/(ห้องอะไร|มีห้อง|เลือกห้อง|รายชื่อห้อง|which room|available rooms|room list)/i.test(q)) {
+    if (/(ห้องว่าง|เวลาว่าง|ตาราง|มีห้อง.{0,12}ว่าง|ห้องไหนว่าง|availability|available|time slot|schedule|free room)/i.test(q)) {
       return {
         text: isTh
-          ? '**ห้องที่ให้บริการ:**\n• Saint Louis: Conference Room 1-3, Mini Theater Room และ Research Room\n• Saint Benedict: Conference Room 1-2 และ Multi-Purpose Room\nเลือกอาคารก่อน แล้วระบบจะแสดงรายชื่อห้องของอาคารนั้น'
+          ? 'ตรวจสอบสถานะห้องและช่วงเวลาว่างล่าสุดได้ที่หน้า Dashboard ครับ กดปุ่มด้านล่างเพื่อไปดูได้เลย'
+          : 'Check the latest room and time availability in the Dashboard. Use the button below to open it.',
+        action: 'dashboard'
+      };
+    }
+
+    if (/(ห้องอะไร|รายชื่อห้อง|ห้องไหนบ้าง|which rooms|room list|what rooms)/i.test(q)) {
+      return {
+        text: isTh
+          ? 'มีห้องให้เลือกดังนี้ครับ\n• Saint Louis: Conference Room 1-3, Mini Theater Room และ Research Room\n• Saint Benedict: Conference Room 1-2 และ Multi-Purpose Room\nเลือกอาคารในแบบฟอร์มก่อน ระบบจะแสดงห้องของอาคารนั้น'
           : '**Available rooms:**\n• Saint Louis: Conference Rooms 1-3, Mini Theater Room, and Research Room\n• Saint Benedict: Conference Rooms 1-2 and the Multi-Purpose Room\nSelect a building first to see its rooms.'
       };
     }
 
-    if (/(จอง|วิธี|ขั้นตอน|booking|reserve|reservation|how do i book)/i.test(q)) {
+    if (/(จอง|วิธีจอง|ขั้นตอน|book(?:ing)?|reserve|reservation|how do i book)/i.test(q)) {
       return {
         text: isTh
-          ? '**ขั้นตอนการจอง:** เลือกอาคารและห้อง → เลือกวันที่และเวลาที่ยังว่าง → กรอกชื่อ/รหัส สถานะผู้ใช้ และรายละเอียดการใช้งาน → กด **ส่งข้อมูลการจอง** รอข้อความยืนยันว่าจองสำเร็จ'
+          ? 'ได้เลยครับ 😊 เลือกอาคารและห้อง → เลือกวันที่และเวลาที่ยังว่าง → กรอกชื่อ/รหัส สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ → กด **ส่งข้อมูลการจอง** แล้วรอข้อความยืนยันว่าบันทึกสำเร็จครับ'
           : '**Booking steps:** Choose a building and room, select an available date and time, enter your name/ID and booking details, then select **Submit booking**. Wait for the success confirmation.'
-      };
-    }
-
-    if (/(ห้องว่าง|เวลาว่าง|ตาราง|availability|available|time slot|schedule)/i.test(q)) {
-      return {
-        text: isTh
-          ? 'ดูสถานะห้องและช่วงเวลาว่างแบบเรียลไทม์ได้ที่หน้า Dashboard'
-          : 'Check room and time availability in the live Dashboard.',
-        action: 'dashboard'
       };
     }
 
     return {
       text: isTh
-        ? 'ลูมิช่วยตอบคำถามเกี่ยวกับ **การจองห้องประชุม** ได้ เช่น วิธีจอง ห้องที่มีให้เลือก ระยะเวลาจอง เวลาว่าง และการยกเลิก หากต้องการความช่วยเหลืออื่นเกี่ยวกับรายการจอง ใช้เมนู **ติดต่อเจ้าหน้าที่** ได้ครับ'
-        : 'Lumi can help with **meeting room bookings**, including booking steps, available rooms, duration limits, availability, and cancellations. For other reservation help, use the **Contact staff** tab.'
+        ? 'ขอโทษด้วยนะครับ ลูมิยังไม่แน่ใจว่าคำถามนี้เกี่ยวกับส่วนไหน ลองถามเรื่องวิธีจอง ห้องและเวลาว่าง เงื่อนไขการใช้ห้อง การแก้ไขหรือยกเลิกการจองได้เลยครับ หากต้องการให้เจ้าหน้าที่ช่วยดูรายการ ใช้เมนู **ติดต่อเจ้าหน้าที่** ได้ครับ'
+        : 'Sorry, I may not have understood your question. I can help with **meeting room bookings**, including booking steps, available rooms, duration limits, availability, and cancellations. For other reservation help, please use the **Contact staff** tab.'
     };
   }
 
