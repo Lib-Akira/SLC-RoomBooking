@@ -314,8 +314,8 @@
       catEn: 'How to book',
       qTh: 'ต้องทำอย่างไรถึงจะจองห้องได้?',
       qEn: 'How do I book a room?',
-      aTh: 'ได้เลยครับ 😊 เลือกอาคาร ห้อง วันที่ และช่วงเวลาที่ยังว่าง จากนั้นกรอกข้อมูลที่จำเป็นให้ครบ รวมถึงจำนวนผู้เข้าใช้ตามความจุของห้อง (อย่างน้อย 2 คน โดยทั่วไปไม่เกิน 10 คน; Multi-Purpose Room ไม่เกิน 9 คน และ Conference Room 1 ของ Saint Benedict รองรับ 3-6 คน) แล้วกด **ส่งข้อมูลการจอง** รอข้อความแจ้งว่าบันทึกสำเร็จก่อนนะครับ',
-      aEn: 'Choose a building, room, date, and available time. Complete the required fields, including the room-specific attendee limit (at least 2; generally no more than 10, with a maximum of 9 for the Multi-Purpose Room and 3-6 for Saint Benedict Conference Room 1), then select **Submit booking**. Please wait for the success confirmation.'
+      aTh: 'ได้เลยครับ 😊 เลือกอาคาร ห้อง วันที่ และช่วงเวลาที่ยังว่าง จากนั้นกรอกชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ตามความจุของห้อง (เริ่มต้น 2 คน; Multi-Purpose Room ไม่เกิน 9 คน และ Conference Room 1 ของ Saint Benedict รองรับ 3-6 คน) แล้วกด **ส่งข้อมูลการจอง** รอข้อความแจ้งว่าบันทึกสำเร็จก่อนนะครับ',
+      aEn: 'Choose a building, room, date, and available time. Enter the requester name and ID, user status, faculty or department, and attendee count allowed for the room (minimum 2; Multi-Purpose Room up to 9, Saint Benedict Conference Room 1 allows 3-6). Then select **Submit booking** and wait for confirmation.'
     },
     {
       id: 2,
@@ -388,8 +388,8 @@
       catEn: 'Booking details',
       qTh: 'ต้องเตรียมข้อมูลอะไรบ้าง และจองได้กี่คน?',
       qEn: 'What information do I need, and how many people can attend?',
-      aTh: 'กรอกข้อมูลที่จำเป็นในแบบฟอร์มให้ครบ แล้วส่งการจองได้เลยครับ จำนวนผู้เข้าใช้เริ่มต้นที่ **2 คน** โดยทั่วไปไม่เกิน **10 คน**; ห้อง Multi-Purpose รับได้สูงสุด **9 คน** และ Conference Room 1 ของ Saint Benedict รับได้ **3-6 คน** ส่วนวัตถุประสงค์การใช้งานระบุเพิ่มเติมได้',
-      aEn: 'Complete the required fields in the form and submit your booking. The minimum is **2 attendees**; most rooms allow up to **10**, while the Multi-Purpose Room allows up to **9** and Saint Benedict Conference Room 1 allows **3-6**. The purpose is optional.'
+      aTh: 'เตรียมชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ตามความจุของห้อง โดยเริ่มต้นที่ **2 คน**; ห้อง Multi-Purpose รับได้สูงสุด **9 คน** และ Conference Room 1 ของ Saint Benedict รับได้ **3-6 คน** ครับ ระบบขอข้อมูลคณะสำหรับนักศึกษา/อาจารย์ และขอแผนกสำหรับบุคลากร ส่วนวัตถุประสงค์ระบุเพิ่มเติมได้',
+      aEn: 'Please provide the requester name and ID, user status, faculty or department, and attendee count within the room capacity (minimum **2**; Multi-Purpose Room up to **9**, Saint Benedict Conference Room 1 allows **3-6**). Students and faculty select a faculty; staff enter their department. The purpose is optional.'
     },
     {
       id: 10,
@@ -1502,8 +1502,8 @@
     if (/(ข้อมูลที่ต้องกรอก|ต้องเตรียม|เอกสาร|กี่คน|จำนวนคน|จำนวนผู้|ผู้เข้าใช้|ผู้เข้าร่วม|จุได้.{0,20}(?:คน|ผู้)?|ความจุ|(?:สูงสุด|ไม่เกิน|รองรับ).{0,20}(?:คน|ผู้|ราย)|attendees|attendee limit|capacity|max(?:imum)?\s*(?:\d+\s*)?(?:attendees|people|person|users)|maximum.{0,15}(attendees|people|capacity)|multi[- ]?(purpose|propose)|what information|how many people|booking details)/i.test(q)) {
       return {
         text: isTh
-          ? 'กรอกข้อมูลที่จำเป็นในแบบฟอร์มให้ครบ แล้วส่งการจองได้เลยครับ จำนวนผู้เข้าใช้เริ่มต้นที่ **2 คน** โดยทั่วไปไม่เกิน **10 คน**; ห้อง Multi-Purpose รับได้สูงสุด **9 คน** และ Conference Room 1 ของ Saint Benedict รับได้ **3-6 คน** ส่วนวัตถุประสงค์การใช้งานระบุเพิ่มเติมได้'
-          : 'Complete the required fields in the form and submit your booking. The minimum is **2 attendees**; most rooms allow up to **10**, while the Multi-Purpose Room allows up to **9** and Saint Benedict Conference Room 1 allows **3-6**. The purpose is optional.'
+          ? 'กรอกชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ตามความจุของห้อง โดยเริ่มต้นที่ **2 คน**; ห้อง Multi-Purpose รับได้สูงสุด **9 คน** และ Conference Room 1 ของ Saint Benedict รับได้ **3-6 คน** ครับ นักศึกษา/อาจารย์เลือกคณะ ส่วนบุคลากรกรอกแผนกได้ วัตถุประสงค์ระบุเพิ่มเติมได้'
+          : 'Enter the requester name and ID, user status, faculty or department, and attendee count within the room capacity (minimum **2**; Multi-Purpose Room up to **9**, Saint Benedict Conference Room 1 allows **3-6**). Students and faculty select a faculty; staff enter their department. The purpose is optional.'
       };
     }
 
