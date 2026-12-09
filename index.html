@@ -497,7 +497,7 @@
                         <label class="flex items-center gap-2 text-sm font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
                             เลือกห้องประชุม
                         </label>
-                        <select class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#5388D8]/30 focus:ring-2 focus:ring-blue-500/10 transition disabled:opacity-60" id="room" required disabled onchange="updateAttendeeLimits(); checkFormCompletion(); saveFormState();">
+                        <select class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#5388D8]/30 focus:ring-2 focus:ring-blue-500/10 transition disabled:opacity-60" id="room" required disabled onchange="updateAttendeeGuidance(); checkFormCompletion(); saveFormState();">
                             <option value="">-- กรุณาเลือกอาคารก่อน --</option>
                         </select>
                     </div>
@@ -556,9 +556,9 @@
                         <label class="flex items-center gap-2 text-sm font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
                             จำนวนผู้เข้าใช้งาน (คน)
                         </label>
-                        <input type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#5388D8]/30 focus:ring-2 focus:ring-blue-500/10 transition" id="attendees" min="2" max="10" placeholder="ระบุจำนวนคน" required>
-                        <p id="attendeeLimitHint" class="mt-1.5 text-xs text-slate-500">กรุณาเลือกห้องเพื่อดูจำนวนผู้เข้าใช้ที่รองรับ</p>
+                        <input type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#5388D8]/30 focus:ring-2 focus:ring-blue-500/10 transition" id="attendees" min="1" placeholder="ระบุจำนวนคน" required>
                     </div>
+                    <p id="attendeeGuidanceHint" class="mt-1.5 text-xs text-slate-500">กรุณาเลือกห้องและระบุจำนวนผู้เข้าใช้</p>
               
                     <div>
                         <label class="flex items-center gap-2 text-sm font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
@@ -1968,16 +1968,16 @@
 
         const rooms = {
             "Saint Louis": [
-                { value: "Conference Room 1", label: "Conference Room 1 (2-10 คน)", minAttendees: 2, maxAttendees: 10 },
-                { value: "Conference Room 2", label: "Conference Room 2 (2-10 คน)", minAttendees: 2, maxAttendees: 10 },
-                { value: "Conference Room 3", label: "Conference Room 3 (2-10 คน)", minAttendees: 2, maxAttendees: 10 },
-                { value: "Mini Theater Room", label: "Mini Theater Room (2-10 คน)", minAttendees: 2, maxAttendees: 10 },
-                { value: "Research Room", label: "Research Room (2-10 คน)", minAttendees: 2, maxAttendees: 10 }
+                { value: "Conference Room 1", label: "Conference Room 1" },
+                { value: "Conference Room 2", label: "Conference Room 2" },
+                { value: "Conference Room 3", label: "Conference Room 3" },
+                { value: "Mini Theater Room", label: "Mini Theater Room" },
+                { value: "Research Room", label: "Research Room" }
             ],
             "Saint Benedict": [
-                { value: "Conference Room 1", label: "Conference Room 1 (3-6 คน)", minAttendees: 3, maxAttendees: 6 },
-                { value: "Conference Room 2", label: "Conference Room 2 (2-10 คน)", minAttendees: 2, maxAttendees: 10 },
-                { value: "Multi-Purpose Room", label: "Multi-Purpose Room (2-9 คน)", minAttendees: 2, maxAttendees: 9 }
+                { value: "Conference Room 1", label: "Conference Room 1 (แนะนำ 3-6 คน)" },
+                { value: "Conference Room 2", label: "Conference Room 2 (แนะนำ 2-10 คน)" },
+                { value: "Multi-Purpose Room", label: "Multi-Purpose Room (แนะนำ 2-9 คน)" }
             ]
         };
 
@@ -1988,32 +1988,29 @@
             return (typeof r === "object" && r !== null) ? r.label : r;
         }
 
-        function getAttendeeLimits(building, room) {
-            const roomConfig = (rooms[building] || []).find(r => getRoomValue(r) === room);
-            return roomConfig
-                ? { min: roomConfig.minAttendees || 2, max: roomConfig.maxAttendees || 10 }
-                : { min: 2, max: 10 };
-        }
-
-        function isValidAttendeeCount(building, room, value) {
+        function isValidAttendeeCount(value) {
             const count = Number(value);
-            const limits = getAttendeeLimits(building, room);
-            return Number.isInteger(count) && count >= limits.min && count <= limits.max;
+            return Number.isInteger(count) && count >= 1;
         }
 
-        function updateAttendeeLimits() {
+        function getAttendeeCountHint(building, room) {
+            if (!building || !room) return "กรุณาเลือกห้องและระบุจำนวนผู้เข้าใช้";
+            return building === "Saint Benedict"
+                ? "จำนวนที่แสดงในชื่อห้องเป็นข้อมูลแนะนำ ไม่ใช่ข้อจำกัดการจอง หากไม่แน่ใจเรื่องจำนวน ติดต่อเจ้าหน้าที่เพื่อพิจารณาความเหมาะสม"
+                : "กรุณาระบุจำนวนผู้เข้าใช้";
+        }
+
+        function updateAttendeeGuidance() {
             const building = document.getElementById("building").value;
             const room = document.getElementById("room").value;
             const attendeesInput = document.getElementById("attendees");
-            const hint = document.getElementById("attendeeLimitHint");
-            const limits = getAttendeeLimits(building, room);
+            const hint = document.getElementById("attendeeGuidanceHint");
 
-            attendeesInput.min = limits.min;
-            attendeesInput.max = limits.max;
+            attendeesInput.required = true;
+            attendeesInput.min = 1;
+            attendeesInput.removeAttribute("max");
             if (hint) {
-                hint.textContent = room
-                    ? `ห้องนี้รองรับผู้เข้าใช้ ${limits.min}-${limits.max} คน`
-                    : "กรุณาเลือกห้องเพื่อดูจำนวนผู้เข้าใช้ที่รองรับ";
+                hint.textContent = getAttendeeCountHint(building, room);
             }
         }
 
@@ -2075,7 +2072,7 @@
             roomSelect.innerHTML = '<option value="">-- เลือกห้อง --</option>';
             if (!building) {
                 roomSelect.disabled = true;
-                updateAttendeeLimits();
+                updateAttendeeGuidance();
                 updateTimeOptions();
                 return;
             }
@@ -2085,7 +2082,7 @@
             });
             roomSelect.disabled = false;
 
-            updateAttendeeLimits();
+            updateAttendeeGuidance();
             updateTimeOptions();
         }
 
@@ -2194,9 +2191,8 @@
 
             const room = document.getElementById("room").value;
             const attendeesVal = document.getElementById("attendees").value;
-            const attendeeLimits = getAttendeeLimits(building, room);
-            if (!isValidAttendeeCount(building, room, attendeesVal)) {
-                errors.push(`กรุณาระบุจำนวนผู้เข้าใช้ระหว่าง ${attendeeLimits.min} - ${attendeeLimits.max} คน ตามความจุของห้อง`);
+            if (!isValidAttendeeCount(attendeesVal)) {
+                errors.push("กรุณาระบุจำนวนผู้เข้าใช้เป็นจำนวนเต็มตั้งแต่ 1 คนขึ้นไป");
             }
 
             const statusValue = document.getElementById("userStatus").value;
@@ -2831,7 +2827,7 @@
                     document.getElementById("bookingForm").reset();
                     if (fpBookingInstance) fpBookingInstance.clear(); 
                     document.getElementById("requester").value = "";
-                    updateAttendeeLimits();
+                    updateAttendeeGuidance();
                     
                     document.getElementById("room").disabled = true;
                     document.getElementById("startTime").disabled = true;
@@ -2894,7 +2890,6 @@
         // ✅ อัปเดต: ตรวจสอบความครบถ้วน พร้อมดักเช็ควันปิดทำการทั้งวัน
         function checkFormCompletion() {
             const building = document.getElementById("building") ? document.getElementById("building").value : "";
-            const room = document.getElementById("room") ? document.getElementById("room").value : "";
             const bookingDate = (fpBookingInstance && fpBookingInstance.input) ? fpBookingInstance.input.value : (document.getElementById("bookingDate") ? document.getElementById("bookingDate").value : "");
             const startTime = document.getElementById("startTime") ? document.getElementById("startTime").value : "";
             const endTime = document.getElementById("endTime") ? document.getElementById("endTime").value : "";
@@ -2903,7 +2898,7 @@
             const attendees = document.getElementById("attendees") ? document.getElementById("attendees").value : "";
             
             let isComplete = !!(building && room && bookingDate && startTime && endTime && requester && userStatus && attendees);
-            if (!isValidAttendeeCount(building, room, attendees)) isComplete = false;
+            if (!isValidAttendeeCount(attendees)) isComplete = false;
 
             if (userStatus === "บุคลากร") {
                 const di = document.getElementById("departmentInput");
@@ -3395,7 +3390,7 @@
             if (fpBookingInstance) fpBookingInstance.setDate(selectedDate, false);
             updateTimeOptions();
             roomSelect.value = room;
-            updateAttendeeLimits();
+            updateAttendeeGuidance();
             startSelect.value = startTime;
             endSelect.value = endTime;
             checkFormCompletion();
@@ -4649,7 +4644,7 @@
                             ${escapeHtml(purpose)}
                         </td>
                         <td class="py-3 px-3 text-center font-bold text-slate-700">
-                            ${escapeHtml(String(b.attendees || '1'))} คน
+                            ${b.attendees ? `${escapeHtml(String(b.attendees))} คน` : 'ไม่ระบุ'}
                         </td>
                         <td class="py-3 px-3 text-center">
                             ${b.id ? `
@@ -4676,9 +4671,15 @@
 
         function buildOptionsHtml(values, selected, placeholder) {
             const list = [...values];
-            if (selected && !list.includes(selected)) list.unshift(selected);
+            const optionValue = (item) => typeof item === 'object' && item !== null ? item.value : item;
+            const optionLabel = (item) => typeof item === 'object' && item !== null ? item.label : item;
+            if (selected && !list.some(item => optionValue(item) === selected)) list.unshift(selected);
             const head = placeholder !== undefined ? `<option value="">${escapeHtml(placeholder)}</option>` : '';
-            return head + list.map(v => `<option value="${escapeHtml(v)}"${v === selected ? ' selected' : ''}>${escapeHtml(v)}</option>`).join('');
+            return head + list.map(item => {
+                const value = optionValue(item);
+                const label = optionLabel(item);
+                return `<option value="${escapeHtml(value)}"${value === selected ? ' selected' : ''}>${escapeHtml(label)}</option>`;
+            }).join('');
         }
 
         function buildEditTimeOptions(building, date, selected) {
@@ -4714,8 +4715,7 @@
             const fieldCls = 'w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20';
             const labelCls = 'block text-xs font-semibold text-slate-600 mb-1';
 
-            const roomValues = (b) => (rooms[b] || []).map(getRoomValue);
-            const attendeeLimits = getAttendeeLimits(cur.building, cur.room);
+            const roomValues = (b) => rooms[b] || [];
 
             const html = `
                 <div class="text-left space-y-3">
@@ -4753,9 +4753,9 @@
                             <select id="editStatus" class="${fieldCls}">${buildOptionsHtml(ADMIN_EDIT_STATUS_OPTIONS, cur.userStatus, '-- เลือกสถานะ --')}</select>
                         </div>
                         <div>
-                            <label class="${labelCls}" for="editAttendees">จำนวนผู้เข้าใช้ (คน)</label>
-                            <input type="number" id="editAttendees" min="${attendeeLimits.min}" max="${attendeeLimits.max}" value="${escapeHtml(String(cur.attendees))}" class="${fieldCls}">
-                            <p id="editAttendeeLimitHint" class="mt-1 text-[11px] text-slate-500">ห้องนี้รองรับผู้เข้าใช้ ${attendeeLimits.min}-${attendeeLimits.max} คน</p>
+                            <label class="${labelCls}" id="editAttendeeLabel" for="editAttendees">จำนวนผู้เข้าใช้ (คน)</label>
+                            <input type="number" id="editAttendees" min="1" value="${escapeHtml(String(cur.attendees))}" placeholder="ระบุจำนวนคน" required class="${fieldCls}">
+                            <p id="editAttendeeGuidanceHint" class="mt-1 text-[11px] text-slate-500">${getAttendeeCountHint(cur.building, cur.room)}</p>
                         </div>
                     </div>
                     <div>
@@ -4783,14 +4783,14 @@
                     const buildingEl = $('#editBuilding'), roomEl = $('#editRoom'), dateEl = $('#editDate');
                     const startEl = $('#editStart'), endEl = $('#editEnd');
                     const statusEl = $('#editStatus');
-                    const attendeesEl = $('#editAttendees'), attendeeHint = $('#editAttendeeLimitHint');
+                    const attendeesEl = $('#editAttendees'), attendeeHint = $('#editAttendeeGuidanceHint');
                     const depSelect = $('#editDepartmentSelect'), depInput = $('#editDepartmentInput');
 
-                    const refreshAttendeeLimits = () => {
-                        const limits = getAttendeeLimits(buildingEl.value, roomEl.value);
-                        attendeesEl.min = limits.min;
-                        attendeesEl.max = limits.max;
-                        attendeeHint.textContent = `ห้องนี้รองรับผู้เข้าใช้ ${limits.min}-${limits.max} คน`;
+                    const refreshAttendeeGuidance = () => {
+                        attendeesEl.required = true;
+                        attendeesEl.min = 1;
+                        attendeesEl.removeAttribute('max');
+                        attendeeHint.textContent = getAttendeeCountHint(buildingEl.value, roomEl.value);
                     };
                     const refreshTimes = () => {
                         const s = startEl.value, e = endEl.value;
@@ -4814,12 +4814,12 @@
                     buildingEl.addEventListener('change', () => {
                         roomEl.innerHTML = buildOptionsHtml(roomValues(buildingEl.value), '', '-- เลือกห้อง --');
                         refreshTimes();
-                        refreshAttendeeLimits();
+                        refreshAttendeeGuidance();
                     });
-                    roomEl.addEventListener('change', refreshAttendeeLimits);
+                    roomEl.addEventListener('change', refreshAttendeeGuidance);
                     dateEl.addEventListener('change', refreshTimes);
                     statusEl.addEventListener('change', () => refreshDepartment(''));
-                    refreshAttendeeLimits();
+                    refreshAttendeeGuidance();
                     refreshDepartment(cur.department);
                 },
                 preConfirm: () => {
@@ -4847,9 +4847,8 @@
                     if (diff <= 0) return Swal.showValidationMessage('เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มต้น'), false;
                     if (diff > 120) return Swal.showValidationMessage('จองได้ครั้งละไม่เกิน 2 ชั่วโมง'), false;
                     if (!data.requester) return Swal.showValidationMessage('กรุณากรอกชื่อผู้จอง'), false;
-                    const attendeeLimits = getAttendeeLimits(data.building, data.room);
-                    if (!isValidAttendeeCount(data.building, data.room, data.attendees)) {
-                        return Swal.showValidationMessage(`จำนวนผู้เข้าใช้ต้องอยู่ระหว่าง ${attendeeLimits.min} - ${attendeeLimits.max} คน ตามความจุของห้อง`), false;
+                    if (!isValidAttendeeCount(data.attendees)) {
+                        return Swal.showValidationMessage('จำนวนผู้เข้าใช้ต้องเป็นจำนวนเต็มตั้งแต่ 1 คนขึ้นไป'), false;
                     }
 
                     // ชนกับรายการจองอื่น (ไม่นับรายการนี้เอง)
