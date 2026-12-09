@@ -1472,6 +1472,15 @@
       };
     }
 
+    if (/(ใครจอง|ใครสามารถ|บุคคลภายนอก|คนนอก|สิทธิ์จอง|จองได้ไหม|นักศึกษา.{0,12}จอง|อาจารย์.{0,12}จอง|บุคลากร.{0,12}จอง|who can book|eligible|eligibility|outsider|can.{0,12}(?:students?|faculty|staff).{0,12}book|(?:students?|faculty|staff).{0,12}(?:allowed|eligible to book))/i.test(q)) {
+      return {
+        text: isTh
+          ? 'ในแบบฟอร์มมีสถานะผู้ใช้ให้เลือก ได้แก่ นักศึกษา อาจารย์ และบุคลากรครับ หากไม่แน่ใจว่าสามารถใช้สิทธิ์จองได้หรือไม่ กดปุ่มด้านล่างเพื่อสอบถามเจ้าหน้าที่ก่อนนะครับ'
+          : 'The form offers student, faculty, and staff user statuses. If you are unsure whether you are eligible to book, use the button below to contact staff.',
+        action: 'contact'
+      };
+    }
+
     if (/(ติดต่อ|เจ้าหน้าที่|บรรณารักษ์|เบอร์|โทรศัพท์|อีเมล|ไลน์|contact|staff|phone|email|facebook)/i.test(q)) {
       return {
         text: isTh
@@ -1498,20 +1507,11 @@
       };
     }
 
-    if (/(15 นาที|รายงานตัว|แสดงตน|มาถึง|ไปถึง|มาก่อนเวลา|ก่อนเวลา|มาช้า|ช้าเกิน|เช็กอิน|15 minutes|check.?in|arrival time|arrive early|running late|late|when should i arrive)/i.test(q)) {
+    if (/(15 นาที|รายงานตัว|แสดงตน|มาถึง|ไปถึง|มาก่อนเวลา|ก่อนเวลา|มาช้า|ช้าเกิน|เช็กอิน|15 minutes|check.?in|arrival time|arrive early|running late|\blate\b|when should i arrive)/i.test(q)) {
       return {
         text: isTh
           ? 'แนะนำให้มาถึงก่อนเวลาใช้งานครับ หากมาช้าเกิน **15 นาที** เจ้าหน้าที่มีสิทธิ์ยกเลิกการจองตามระเบียบการใช้ห้องประชุม'
           : 'Please arrive before your booking time. If you are more than **15 minutes** late, staff may cancel the booking under the room rules.'
-      };
-    }
-
-    if (/(ใครจอง|ใครสามารถ|บุคคลภายนอก|คนนอก|สิทธิ์จอง|who can book|eligible|eligibility|outsider)/i.test(q)) {
-      return {
-        text: isTh
-          ? 'ในแบบฟอร์มมีสถานะผู้ใช้ให้เลือก ได้แก่ นักศึกษา อาจารย์ และบุคลากรครับ หากไม่แน่ใจว่าสามารถใช้สิทธิ์จองได้หรือไม่ กดปุ่มด้านล่างเพื่อสอบถามเจ้าหน้าที่ก่อนนะครับ'
-          : 'The form offers student, faculty, and staff user statuses. If you are unsure whether you are eligible to book, use the button below to contact staff.',
-        action: 'contact'
       };
     }
 
