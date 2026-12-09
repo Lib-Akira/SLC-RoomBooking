@@ -314,8 +314,8 @@
       catEn: 'How to book',
       qTh: 'ต้องทำอย่างไรถึงจะจองห้องได้?',
       qEn: 'How do I book a room?',
-      aTh: 'ได้เลยครับ 😊 เลือกอาคาร ห้อง วันที่ และช่วงเวลาที่ยังว่าง จากนั้นกรอกชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ แล้วกด **ส่งข้อมูลการจอง** รอข้อความแจ้งว่าบันทึกสำเร็จก่อนนะครับ',
-      aEn: 'Choose a building, room, date, and available time. Enter the requester name and ID, user status, faculty or department, and number of attendees, then select **Submit booking**. Please wait for the success confirmation.'
+      aTh: 'ได้เลยครับ 😊 เลือกอาคาร ห้อง วันที่ และช่วงเวลาที่ยังว่าง จากนั้นกรอกข้อมูลที่จำเป็นให้ครบ รวมถึงจำนวนผู้เข้าใช้ตามความจุของห้อง (อย่างน้อย 2 คน โดยทั่วไปไม่เกิน 10 คน; Multi-Purpose Room ไม่เกิน 9 คน และ Conference Room 1 ของ Saint Benedict รองรับ 3-6 คน) แล้วกด **ส่งข้อมูลการจอง** รอข้อความแจ้งว่าบันทึกสำเร็จก่อนนะครับ',
+      aEn: 'Choose a building, room, date, and available time. Complete the required fields, including the room-specific attendee limit (at least 2; generally no more than 10, with a maximum of 9 for the Multi-Purpose Room and 3-6 for Saint Benedict Conference Room 1), then select **Submit booking**. Please wait for the success confirmation.'
     },
     {
       id: 2,
@@ -323,17 +323,17 @@
       catEn: 'Booking rules',
       qTh: 'จองห้องได้นานสูงสุดเท่าไร?',
       qEn: 'What is the maximum booking duration?',
-      aTh: 'ตามระเบียบ สามารถจองได้ไม่เกิน **2 ชั่วโมงต่อคนต่อวัน** ครับ',
-      aEn: 'Bookings are limited to **2 hours per person per day** under the meeting room rules.'
+      aTh: 'จองได้ครั้งละไม่เกิน **2 ชั่วโมง** ครับ หากนักศึกษาต้องการจองเพิ่ม แนะนำให้สมาชิกคนอื่นในกลุ่มเป็นผู้ทำรายการโดยใช้ชื่อของตน ส่วนอาจารย์และบุคลากรสามารถจองเพิ่มในชื่อของตนได้ตามความจำเป็นสำหรับการสอนหรือประชุมครับ',
+      aEn: 'Each booking can be up to **2 hours**. If students need an additional booking, we recommend that another group member make it under their own name. Faculty and staff may book additional time under their own names as needed for teaching or meetings.'
     },
     {
       id: 3,
       catTh: 'ตรวจสอบเวลาว่าง',
       catEn: 'Availability',
-      qTh: 'ตรวจสอบห้องหรือเวลาว่างได้อย่างไร?',
-      qEn: 'How can I check room and time availability?',
-      aTh: 'ตรวจสอบสถานะห้องและช่วงเวลาว่างล่าสุดได้ที่หน้า Dashboard ครับ กดปุ่มด้านล่างเพื่อไปดูได้เลย',
-      aEn: 'Check room and time availability in the live Dashboard, or use the button below to open it.',
+      qTh: 'ตรวจสอบห้องว่างและสีสถานะในตารางอย่างไร?',
+      qEn: 'How do I read room availability colors?',
+      aTh: 'ตรวจสอบสถานะล่าสุดได้ที่หน้า Dashboard ครับ สีเขียวหมายถึงห้องว่าง สีแดงหมายถึงมีผู้จองแล้ว และสีเทาหรือลายเทาหมายถึงห้องกำลังปรับปรุงหรือซ่อมแซม กดปุ่มด้านล่างเพื่อไปดูได้เลย',
+      aEn: 'Check the latest status in the Dashboard. Green means available, red means booked, and gray or striped gray means under maintenance or repair. Use the button below to open it.',
       action: 'dashboard'
     },
     {
@@ -379,8 +379,8 @@
       catEn: 'Operating hours',
       qTh: 'ห้องประชุมเปิดให้จองเวลาไหน?',
       qEn: 'What are the room operating hours?',
-      aTh: 'เวลาปกติคือ Saint Louis **10:00-19:00 น.** และ Saint Benedict **08:00-17:00 น.** ครับ บางวันอาจมีประกาศปิดหรือปรับเวลา แนะนำตรวจสอบวันที่ต้องการที่ Dashboard ก่อนจอง',
-      aEn: 'Regular hours are **10:00-19:00** at Saint Louis and **08:00-17:00** at Saint Benedict. Hours may change for some dates, so please check the Dashboard before booking.'
+      aTh: 'จองผ่านระบบออนไลน์ได้ตลอด 24 ชั่วโมงครับ แต่เข้าใช้ห้องได้ตามวันและเวลาทำการของแต่ละอาคาร: Saint Louis **10:00-19:00 น.** และ Saint Benedict **08:00-17:00 น.** ควรมาก่อนเวลา หากมาช้าเกิน 15 นาที เจ้าหน้าที่มีสิทธิ์ยกเลิกการจอง และบางวันอาจมีประกาศปิดหรือปรับเวลา ตรวจสอบวันที่ต้องการที่ Dashboard ก่อนนะครับ',
+      aEn: 'You can submit a booking online 24 hours a day, but room access follows each building’s operating hours: Saint Louis **10:00-19:00** and Saint Benedict **08:00-17:00**. Please arrive before your booking time. If you are more than 15 minutes late, staff may cancel the booking. Check the Dashboard for closures or schedule changes.'
     },
     {
       id: 9,
@@ -388,8 +388,8 @@
       catEn: 'Booking details',
       qTh: 'ต้องเตรียมข้อมูลอะไรบ้าง และจองได้กี่คน?',
       qEn: 'What information do I need, and how many people can attend?',
-      aTh: 'เตรียมชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ **1-50 คน** ครับ ระบบจะขอข้อมูลคณะสำหรับนักศึกษา/อาจารย์ และขอแผนกสำหรับบุคลากร ส่วนวัตถุประสงค์ระบุเพิ่มเติมได้ หากต้องการทราบความจุของห้องแต่ละห้อง แนะนำสอบถามเจ้าหน้าที่นะครับ',
-      aEn: 'Please provide the requester name and ID, user status, faculty or department, and enter **1-50 attendees** in the form. Students and faculty select a faculty; staff enter their department. The purpose is optional. Please ask staff about the capacity of a specific room.'
+      aTh: 'กรอกข้อมูลที่จำเป็นในแบบฟอร์มให้ครบ แล้วส่งการจองได้เลยครับ จำนวนผู้เข้าใช้เริ่มต้นที่ **2 คน** โดยทั่วไปไม่เกิน **10 คน**; ห้อง Multi-Purpose รับได้สูงสุด **9 คน** และ Conference Room 1 ของ Saint Benedict รับได้ **3-6 คน** ส่วนวัตถุประสงค์การใช้งานระบุเพิ่มเติมได้',
+      aEn: 'Complete the required fields in the form and submit your booking. The minimum is **2 attendees**; most rooms allow up to **10**, while the Multi-Purpose Room allows up to **9** and Saint Benedict Conference Room 1 allows **3-6**. The purpose is optional.'
     },
     {
       id: 10,
@@ -406,8 +406,8 @@
       catEn: 'Booking rules',
       qTh: 'ต้องไปถึงห้องประชุมก่อนเวลาหรือไม่?',
       qEn: 'When should I arrive for my booking?',
-      aTh: 'กรุณาแสดงตนต่อเจ้าหน้าที่ภายใน **15 นาทีแรก** ของเวลาใช้งานครับ หากเกินเวลานี้อาจถือว่าสละสิทธิ์ให้ผู้ใช้อื่น ตามระเบียบการใช้ห้องประชุม',
-      aEn: 'Please check in with staff within the first **15 minutes** of your booking. After that, the room may be released to another user under the room rules.'
+      aTh: 'แนะนำให้มาถึงก่อนเวลาใช้งานครับ หากมาช้าเกิน **15 นาที** เจ้าหน้าที่มีสิทธิ์ยกเลิกการจองตามระเบียบการใช้ห้องประชุม',
+      aEn: 'Please arrive before your booking time. If you are more than **15 minutes** late, staff may cancel the booking under the room rules.'
     },
     {
       id: 12,
@@ -1466,28 +1466,28 @@
       };
     }
 
-    if (/(เวลาทำการ|เวลาเปิด.?ปิด|เวลาเปิด|เวลาปิด|เปิดกี่โมง|ปิดกี่โมง|เปิดถึงกี่โมง|จองได้ถึงกี่โมง|เปิดให้บริการ|เปิดให้จองเวลา|เวลาไหน.{0,12}(เปิด|จอง)|เวลาให้บริการ|เวลาที่เปิด|operating hours|opening hours|open(?:ing)? time|clos(?:e|ing) time|room hours|what time.{0,12}open|what are.{0,12}hours|what hours|how late)/i.test(q)) {
+    if (/(เวลาทำการ|เวลาเปิด.?ปิด|เวลาเปิด|เวลาปิด|เปิดกี่โมง|ปิดกี่โมง|เปิดถึงกี่โมง|จองได้ถึงกี่โมง|เปิดให้บริการ|เปิดให้จองเวลา|จองออนไลน์.{0,12}(เวลา|24)|จองได้ตลอด|ระบบจองออนไลน์|24\s*(ชม|ชั่วโมง)|24.?hours?|round the clock|เวลาไหน.{0,12}(เปิด|จอง)|เวลาให้บริการ|เวลาที่เปิด|operating hours|opening hours|open(?:ing)? time|clos(?:e|ing) time|room hours|what time.{0,12}open|what are.{0,12}hours|what hours|how late)/i.test(q)) {
       return {
         text: isTh
-          ? 'เวลาทำการปกติของห้องประชุมคือ Saint Louis **10:00-19:00 น.** และ Saint Benedict **08:00-17:00 น.** ครับ บางวันอาจมีประกาศปิดหรือปรับเวลา แนะนำตรวจสอบวันที่ต้องการที่ Dashboard ก่อนจอง'
-          : 'Regular room hours are **10:00-19:00** at Saint Louis and **08:00-17:00** at Saint Benedict. Hours may change on some dates, so please check the Dashboard before booking.',
+          ? 'จองผ่านระบบออนไลน์ได้ตลอด 24 ชั่วโมงครับ แต่เข้าใช้ห้องได้ตามวันและเวลาทำการของแต่ละอาคาร: Saint Louis **10:00-19:00 น.** และ Saint Benedict **08:00-17:00 น.** ควรมาก่อนเวลา หากมาช้าเกิน 15 นาที เจ้าหน้าที่มีสิทธิ์ยกเลิกการจอง และบางวันอาจมีประกาศปิดหรือปรับเวลา ตรวจสอบวันที่ต้องการที่ Dashboard ก่อนนะครับ'
+          : 'You can submit a booking online 24 hours a day, but room access follows each building’s operating hours: Saint Louis **10:00-19:00** and Saint Benedict **08:00-17:00**. Please arrive before your booking time. If you are more than 15 minutes late, staff may cancel the booking. Check the Dashboard for closures or schedule changes.',
         action: 'dashboard'
       };
     }
 
-    if (/(กี่ชั่วโมง|นานเท่าไร|ระยะเวลา|นานแค่ไหน|จองได้นาน|ต่อคนต่อวัน|2 ชั่วโมง|สองชั่วโมง|duration|how long|maximum.{0,12}hours|hours per person)/i.test(q)) {
+    if (/(กี่ชั่วโมง|กี่ครั้ง|นานเท่าไร|ระยะเวลา|นานแค่ไหน|จอง.{0,10}นาน|นาน.{0,12}(?:เท่าไร|แค่ไหน|สูงสุด)|จองได้นาน|ต่อคนต่อวัน|จองเพิ่ม|จองอีก|จองหลายครั้ง|ชื่อเพื่อน|เพื่อนในกลุ่ม|2 ชั่วโมง|สองชั่วโมง|duration|booking duration|how long|how many hours|maximum.{0,12}hours|maximum.{0,15}(booking duration|booking time)|hours per person|multiple bookings|how many bookings|bookings per day|another booking|additional booking|book again|book multiple times|book more than once|per booking|per reservation)/i.test(q)) {
       return {
         text: isTh
-          ? 'ตามระเบียบ สามารถจองได้ไม่เกิน **2 ชั่วโมงต่อคนต่อวัน** ครับ'
-          : 'Bookings are limited to **2 hours per person per day** under the meeting room rules.'
+          ? 'จองได้ครั้งละไม่เกิน **2 ชั่วโมง** ครับ หากนักศึกษาต้องการจองเพิ่ม แนะนำให้สมาชิกคนอื่นในกลุ่มเป็นผู้ทำรายการโดยใช้ชื่อของตน ส่วนอาจารย์และบุคลากรสามารถจองเพิ่มในชื่อของตนได้ตามความจำเป็นสำหรับการสอนหรือประชุมครับ'
+          : 'Each booking can be up to **2 hours**. If students need an additional booking, we recommend that another group member make it under their own name. Faculty and staff may book additional time under their own names as needed for teaching or meetings.'
       };
     }
 
-    if (/(15 นาที|รายงานตัว|แสดงตน|มาถึง|ไปถึง|ก่อนเวลา|เช็กอิน|15 minutes|check.?in|arrival time|when should i arrive)/i.test(q)) {
+    if (/(15 นาที|รายงานตัว|แสดงตน|มาถึง|ไปถึง|มาก่อนเวลา|ก่อนเวลา|มาช้า|ช้าเกิน|เช็กอิน|15 minutes|check.?in|arrival time|arrive early|running late|late|when should i arrive)/i.test(q)) {
       return {
         text: isTh
-          ? 'กรุณาแสดงตนต่อเจ้าหน้าที่ภายใน **15 นาทีแรก** ของเวลาใช้งานครับ หากเกินเวลานี้อาจถือว่าสละสิทธิ์ให้ผู้ใช้อื่น ตามระเบียบการใช้ห้องประชุม'
-          : 'Please check in with staff within the first **15 minutes** of your booking. After that, the room may be released to another user under the room rules.'
+          ? 'แนะนำให้มาถึงก่อนเวลาใช้งานครับ หากมาช้าเกิน **15 นาที** เจ้าหน้าที่มีสิทธิ์ยกเลิกการจองตามระเบียบการใช้ห้องประชุม'
+          : 'Please arrive before your booking time. If you are more than **15 minutes** late, staff may cancel the booking under the room rules.'
       };
     }
 
@@ -1499,11 +1499,20 @@
       };
     }
 
-    if (/(ข้อมูลที่ต้องกรอก|ต้องเตรียม|เอกสาร|กี่คน|จำนวนคน|จำนวนผู้|ผู้เข้าใช้|ผู้เข้าร่วม|attendees|what information|how many people|booking details)/i.test(q)) {
+    if (/(ข้อมูลที่ต้องกรอก|ต้องเตรียม|เอกสาร|กี่คน|จำนวนคน|จำนวนผู้|ผู้เข้าใช้|ผู้เข้าร่วม|จุได้.{0,20}(?:คน|ผู้)?|ความจุ|(?:สูงสุด|ไม่เกิน|รองรับ).{0,20}(?:คน|ผู้|ราย)|attendees|attendee limit|capacity|max(?:imum)?\s*(?:\d+\s*)?(?:attendees|people|person|users)|maximum.{0,15}(attendees|people|capacity)|multi[- ]?(purpose|propose)|what information|how many people|booking details)/i.test(q)) {
       return {
         text: isTh
-          ? 'เตรียมชื่อและรหัสผู้จอง สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ **1-50 คน** ครับ ระบบจะขอข้อมูลคณะสำหรับนักศึกษา/อาจารย์ และขอแผนกสำหรับบุคลากร ส่วนวัตถุประสงค์ระบุเพิ่มเติมได้ หากต้องการทราบความจุของห้องแต่ละห้อง แนะนำสอบถามเจ้าหน้าที่นะครับ'
-          : 'Please provide the requester name and ID, user status, faculty or department, and enter **1-50 attendees** in the form. Students and faculty select a faculty; staff enter their department. The purpose is optional. Please ask staff about the capacity of a specific room.'
+          ? 'กรอกข้อมูลที่จำเป็นในแบบฟอร์มให้ครบ แล้วส่งการจองได้เลยครับ จำนวนผู้เข้าใช้เริ่มต้นที่ **2 คน** โดยทั่วไปไม่เกิน **10 คน**; ห้อง Multi-Purpose รับได้สูงสุด **9 คน** และ Conference Room 1 ของ Saint Benedict รับได้ **3-6 คน** ส่วนวัตถุประสงค์การใช้งานระบุเพิ่มเติมได้'
+          : 'Complete the required fields in the form and submit your booking. The minimum is **2 attendees**; most rooms allow up to **10**, while the Multi-Purpose Room allows up to **9** and Saint Benedict Conference Room 1 allows **3-6**. The purpose is optional.'
+      };
+    }
+
+    if (/(สีเขียว|สีแดง|สีเทา|สีสถานะ|แปลสี|ความหมายของสี|color legend|status colors|room colors|what do.{0,12}colors mean|what does.{0,12}(green|red|gray|grey)|green.{0,12}available|red.{0,12}booked|gray.{0,12}maintenance|grey.{0,12}maintenance)/i.test(q)) {
+      return {
+        text: isTh
+          ? 'ดูสถานะล่าสุดได้ที่หน้า Dashboard ครับ สีเขียวหมายถึงห้องว่าง สีแดงหมายถึงมีผู้จองแล้ว และสีเทาหรือลายเทาหมายถึงห้องกำลังปรับปรุงหรือซ่อมแซม กดปุ่มด้านล่างเพื่อไปดูได้เลย'
+          : 'In the Dashboard, green means available, red means booked, and gray or striped gray means under maintenance or repair. Use the button below to open it.',
+        action: 'dashboard'
       };
     }
 
@@ -1516,11 +1525,11 @@
       };
     }
 
-    if (/(ห้องว่าง|เวลาว่าง|ตาราง|มีห้อง.{0,12}ว่าง|ห้องไหนว่าง|availability|available|time slot|schedule|free room)/i.test(q)) {
+    if (/(ห้องว่าง|เวลาว่าง|ตาราง|สถานะห้อง|ตรวจสอบสถานะ|มีห้อง.{0,12}ว่าง|ห้องไหนว่าง|availability|available|room status|room availability|check room|time slot|schedule|free room)/i.test(q)) {
       return {
         text: isTh
-          ? 'ตรวจสอบสถานะห้องและช่วงเวลาว่างล่าสุดได้ที่หน้า Dashboard ครับ กดปุ่มด้านล่างเพื่อไปดูได้เลย'
-          : 'Check the latest room and time availability in the Dashboard. Use the button below to open it.',
+          ? 'ตรวจสอบสถานะห้องและช่วงเวลาว่างล่าสุดได้ที่หน้า Dashboard ครับ สีเขียวหมายถึงว่าง สีแดงหมายถึงมีผู้จองแล้ว และสีเทาหรือลายเทาหมายถึงกำลังปรับปรุงหรือซ่อมแซม กดปุ่มด้านล่างเพื่อไปดูได้เลย'
+          : 'Check the latest room and time availability in the Dashboard. Green means available, red means booked, and gray or striped gray means under maintenance or repair. Use the button below to open it.',
         action: 'dashboard'
       };
     }
@@ -1536,8 +1545,8 @@
     if (/(จอง|วิธีจอง|ขั้นตอน|book(?:ing)?|reserve|reservation|how do i book)/i.test(q)) {
       return {
         text: isTh
-          ? 'ได้เลยครับ 😊 เลือกอาคารและห้อง → เลือกวันที่และเวลาที่ยังว่าง → กรอกชื่อ/รหัส สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ → กด **ส่งข้อมูลการจอง** แล้วรอข้อความยืนยันว่าบันทึกสำเร็จครับ'
-          : '**Booking steps:** Choose a building and room, select an available date and time, enter your name/ID and booking details, then select **Submit booking**. Wait for the success confirmation.'
+          ? 'ได้เลยครับ 😊 เลือกอาคารและห้อง → เลือกวันที่และเวลาที่ยังว่าง → กรอกชื่อ/รหัส สถานะผู้ใช้ คณะหรือหน่วยงาน และจำนวนผู้เข้าใช้ตามความจุห้อง (เริ่มต้น 2 คน; Multi-Purpose ไม่เกิน 9 คน และ Conference Room 1 ของ Saint Benedict รับ 3-6 คน) → กด **ส่งข้อมูลการจอง** แล้วรอข้อความยืนยันว่าบันทึกสำเร็จครับ'
+          : '**Booking steps:** Choose a building and room, select an available date and time, enter your name/ID and booking details, and follow the room-specific attendee limit (minimum 2; Multi-Purpose Room up to 9, Saint Benedict Conference Room 1 allows 3-6). Then select **Submit booking** and wait for confirmation.'
       };
     }
 
